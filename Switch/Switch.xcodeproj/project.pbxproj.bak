@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1C0EECCD2E0AC2760020D5A9 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1C0EECCC2E0AC2760020D5A9 /* Info.plist */; };
+		1C40B03D2E044C90005BF0F8 /* HotKeyRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B03C2E044C90005BF0F8 /* HotKeyRegistration.swift */; };
+		1C40B03F2E044CAE005BF0F8 /* KeyCodeMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B03E2E044CAE005BF0F8 /* KeyCodeMap.swift */; };
+		1C40B0412E044CBF005BF0F8 /* KeyCombo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0402E044CBF005BF0F8 /* KeyCombo.swift */; };
+		1C40B0432E044CCC005BF0F8 /* KeyMaster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0422E044CCC005BF0F8 /* KeyMaster.swift */; };
+		1C40B0452E044CD6005BF0F8 /* KeyMasterExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0442E044CD6005BF0F8 /* KeyMasterExample.swift */; };
+		1C40B0472E044CE1005BF0F8 /* KeyMasterUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0462E044CE1005BF0F8 /* KeyMasterUtils.swift */; };
+		1C40B04A2E044D2F005BF0F8 /* HotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0492E044D2F005BF0F8 /* HotKeyManager.swift */; };
+		1C4D95712E042FDF00BF00F6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1C4D956F2E042FDF00BF00F6 /* Localizable.strings */; };
+		1CEC51742E042E4F001C3D22 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1CEC51722E042E4F001C3D22 /* Localizable.strings */; };
+		1CFE8A5A2E041D48003C0AF2 /* SwitchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A592E041D48003C0AF2 /* SwitchApp.swift */; };
+		1CFE8A632E041D49003C0AF2 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CFE8A622E041D49003C0AF2 /* Preview Assets.xcassets */; };
+		1CFE8A792E041E39003C0AF2 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A782E041E39003C0AF2 /* AboutView.swift */; };
+		1CFE8A7B2E041E5B003C0AF2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A7A2E041E5B003C0AF2 /* ContentView.swift */; };
+		1CFE8A7D2E041E78003C0AF2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A7C2E041E78003C0AF2 /* SettingsView.swift */; };
+		1CFE8A8A2E04204F003C0AF2 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A892E04204F003C0AF2 /* ShortcutRecorder.swift */; };
+		1CFE8A8C2E04206B003C0AF2 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A8B2E04206B003C0AF2 /* UserSettings.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1C0EECCC2E0AC2760020D5A9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1C40B03A2E044B00005BF0F8 /* Switch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Switch.entitlements; sourceTree = "<group>"; };
+		1C40B03C2E044C90005BF0F8 /* HotKeyRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyRegistration.swift; sourceTree = "<group>"; };
+		1C40B03E2E044CAE005BF0F8 /* KeyCodeMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCodeMap.swift; sourceTree = "<group>"; };
+		1C40B0402E044CBF005BF0F8 /* KeyCombo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCombo.swift; sourceTree = "<group>"; };
+		1C40B0422E044CCC005BF0F8 /* KeyMaster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMaster.swift; sourceTree = "<group>"; };
+		1C40B0442E044CD6005BF0F8 /* KeyMasterExample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMasterExample.swift; sourceTree = "<group>"; };
+		1C40B0462E044CE1005BF0F8 /* KeyMasterUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMasterUtils.swift; sourceTree = "<group>"; };
+		1C40B0482E044CF4005BF0F8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		1C40B0492E044D2F005BF0F8 /* HotKeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyManager.swift; sourceTree = "<group>"; };
+		1C40B0502E0451ED005BF0F8 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
+		1C40B0522E045223005BF0F8 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
+		1C40B0542E045256005BF0F8 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
+		1C4D95702E042FDF00BF00F6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1CEC51732E042E4F001C3D22 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = Localizable.strings; sourceTree = "<group>"; };
+		1CFE8A562E041D48003C0AF2 /* Switch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Switch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1CFE8A592E041D48003C0AF2 /* SwitchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchApp.swift; sourceTree = "<group>"; };
+		1CFE8A622E041D49003C0AF2 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		1CFE8A782E041E39003C0AF2 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		1CFE8A7A2E041E5B003C0AF2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1CFE8A7C2E041E78003C0AF2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1CFE8A892E04204F003C0AF2 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
+		1CFE8A8B2E04206B003C0AF2 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1CFE8A532E041D48003C0AF2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1C40B03B2E044C50005BF0F8 /* KeyMaster */ = {
+			isa = PBXGroup;
+			children = (
+				1C40B03C2E044C90005BF0F8 /* HotKeyRegistration.swift */,
+				1C40B03E2E044CAE005BF0F8 /* KeyCodeMap.swift */,
+				1C40B0402E044CBF005BF0F8 /* KeyCombo.swift */,
+				1C40B0422E044CCC005BF0F8 /* KeyMaster.swift */,
+				1C40B0442E044CD6005BF0F8 /* KeyMasterExample.swift */,
+				1C40B0462E044CE1005BF0F8 /* KeyMasterUtils.swift */,
+				1C40B0482E044CF4005BF0F8 /* README.md */,
+			);
+			path = KeyMaster;
+			sourceTree = "<group>";
+		};
+		1C40B04F2E0451C3005BF0F8 /* Assets.xcassets */ = {
+			isa = PBXGroup;
+			children = (
+				1C40B0532E04523D005BF0F8 /* AppIcon.appiconset */,
+				1C40B0512E045207005BF0F8 /* AccentColor.colorset */,
+				1C40B0502E0451ED005BF0F8 /* Contents.json */,
+			);
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		1C40B0512E045207005BF0F8 /* AccentColor.colorset */ = {
+			isa = PBXGroup;
+			children = (
+				1C40B0522E045223005BF0F8 /* Contents.json */,
+			);
+			path = AccentColor.colorset;
+			sourceTree = "<group>";
+		};
+		1C40B0532E04523D005BF0F8 /* AppIcon.appiconset */ = {
+			isa = PBXGroup;
+			children = (
+				1C40B0542E045256005BF0F8 /* Contents.json */,
+			);
+			path = AppIcon.appiconset;
+			sourceTree = "<group>";
+		};
+		1CEC733E2E042AC600C8489B /* en.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				1C4D956F2E042FDF00BF00F6 /* Localizable.strings */,
+			);
+			path = en.lproj;
+			sourceTree = "<group>";
+		};
+		1CEC73472E042BF100C8489B /* zh-Hans.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				1CEC51722E042E4F001C3D22 /* Localizable.strings */,
+			);
+			path = "zh-Hans.lproj";
+			sourceTree = "<group>";
+		};
+		1CFE8A4D2E041D48003C0AF2 = {
+			isa = PBXGroup;
+			children = (
+				1CFE8A582E041D48003C0AF2 /* Switch */,
+				1CFE8A572E041D48003C0AF2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1CFE8A572E041D48003C0AF2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1CFE8A562E041D48003C0AF2 /* Switch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1CFE8A582E041D48003C0AF2 /* Switch */ = {
+			isa = PBXGroup;
+			children = (
+				1C40B04F2E0451C3005BF0F8 /* Assets.xcassets */,
+				1C40B03B2E044C50005BF0F8 /* KeyMaster */,
+				1CFE8A882E04202B003C0AF2 /* Models */,
+				1CFE8A7E2E041E98003C0AF2 /* Resources */,
+				1CFE8A6A2E041D55003C0AF2 /* Views */,
+				1CFE8A592E041D48003C0AF2 /* SwitchApp.swift */,
+				1CFE8A612E041D49003C0AF2 /* Preview Content */,
+				1C40B03A2E044B00005BF0F8 /* Switch.entitlements */,
+				1C0EECCC2E0AC2760020D5A9 /* Info.plist */,
+			);
+			path = Switch;
+			sourceTree = "<group>";
+		};
+		1CFE8A612E041D49003C0AF2 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				1CFE8A622E041D49003C0AF2 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		1CFE8A6A2E041D55003C0AF2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1CFE8A782E041E39003C0AF2 /* AboutView.swift */,
+				1CFE8A7A2E041E5B003C0AF2 /* ContentView.swift */,
+				1CFE8A7C2E041E78003C0AF2 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1CFE8A7E2E041E98003C0AF2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1CEC73472E042BF100C8489B /* zh-Hans.lproj */,
+				1CEC733E2E042AC600C8489B /* en.lproj */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1CFE8A882E04202B003C0AF2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1CFE8A892E04204F003C0AF2 /* ShortcutRecorder.swift */,
+				1CFE8A8B2E04206B003C0AF2 /* UserSettings.swift */,
+				1C40B0492E044D2F005BF0F8 /* HotKeyManager.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CFE8A552E041D48003C0AF2 /* Switch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1CFE8A672E041D49003C0AF2 /* Build configuration list for PBXNativeTarget "Switch" */;
+			buildPhases = (
+				1CFE8A522E041D48003C0AF2 /* Sources */,
+				1CFE8A532E041D48003C0AF2 /* Frameworks */,
+				1CFE8A542E041D48003C0AF2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Switch;
+			productName = HotKey;
+			productReference = 1CFE8A562E041D48003C0AF2 /* Switch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1CFE8A4E2E041D48003C0AF2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					1CFE8A552E041D48003C0AF2 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = 1CFE8A512E041D48003C0AF2 /* Build configuration list for PBXProject "Switch" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 1CFE8A4D2E041D48003C0AF2;
+			productRefGroup = 1CFE8A572E041D48003C0AF2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1CFE8A552E041D48003C0AF2 /* Switch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1CFE8A542E041D48003C0AF2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C0EECCD2E0AC2760020D5A9 /* Info.plist in Resources */,
+				1CFE8A632E041D49003C0AF2 /* Preview Assets.xcassets in Resources */,
+				1C4D95712E042FDF00BF00F6 /* Localizable.strings in Resources */,
+				1CEC51742E042E4F001C3D22 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1CFE8A522E041D48003C0AF2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1CFE8A792E041E39003C0AF2 /* AboutView.swift in Sources */,
+				1C40B03D2E044C90005BF0F8 /* HotKeyRegistration.swift in Sources */,
+				1CFE8A7B2E041E5B003C0AF2 /* ContentView.swift in Sources */,
+				1CFE8A7D2E041E78003C0AF2 /* SettingsView.swift in Sources */,
+				1C40B0412E044CBF005BF0F8 /* KeyCombo.swift in Sources */,
+				1CFE8A8C2E04206B003C0AF2 /* UserSettings.swift in Sources */,
+				1C40B03F2E044CAE005BF0F8 /* KeyCodeMap.swift in Sources */,
+				1C40B0432E044CCC005BF0F8 /* KeyMaster.swift in Sources */,
+				1C40B0452E044CD6005BF0F8 /* KeyMasterExample.swift in Sources */,
+				1C40B0472E044CE1005BF0F8 /* KeyMasterUtils.swift in Sources */,
+				1CFE8A5A2E041D48003C0AF2 /* SwitchApp.swift in Sources */,
+				1C40B04A2E044D2F005BF0F8 /* HotKeyManager.swift in Sources */,
+				1CFE8A8A2E04204F003C0AF2 /* ShortcutRecorder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		1C4D956F2E042FDF00BF00F6 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1C4D95702E042FDF00BF00F6 /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		1CEC51722E042E4F001C3D22 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1CEC51732E042E4F001C3D22 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		1CFE8A652E041D49003C0AF2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1CFE8A662E041D49003C0AF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		1CFE8A682E041D49003C0AF2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Switch/Switch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Switch/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Switch/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qianmozk.Switch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1CFE8A692E041D49003C0AF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Switch/Switch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Switch/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Switch/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qianmozk.Switch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1CFE8A512E041D48003C0AF2 /* Build configuration list for PBXProject "Switch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CFE8A652E041D49003C0AF2 /* Debug */,
+				1CFE8A662E041D49003C0AF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1CFE8A672E041D49003C0AF2 /* Build configuration list for PBXNativeTarget "Switch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CFE8A682E041D49003C0AF2 /* Debug */,
+				1CFE8A692E041D49003C0AF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1CFE8A4E2E041D48003C0AF2 /* Project object */;
+}

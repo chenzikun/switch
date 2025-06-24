@@ -1,0 +1,138 @@
+//
+//  Switch.swift
+//  HotKey
+//
+//  Created by zicorn on 2025/6/19.
+//
+
+import SwiftUI
+import AppKit
+// 移除 KeyMaster 导入，因为我们直接使用源文件
+// import KeyMaster
+
+@main
+struct SwitchApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    
+    var body: some Scene {
+        Settings {
+            EmptyView()
+        }
+    }
+}
+
+class AppDelegate: NSObject, NSApplicationDelegate {
+    var statusBarItem: NSStatusItem?
+    var popover: NSPopover?
+    var aboutWindow: NSWindow?
+    private var hotKeyManager: HotKeyManager?
+    
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // 隐藏Dock图标
+        NSApp.setActivationPolicy(.accessory)
+        
+        // 初始化热键管理器
+        hotKeyManager = HotKeyManager.shared
+        
+        // 检查并请求辅助功能权限
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            self?.hotKeyManager?.requestAccessibilityPermission()
+        }
+        
+        setupStatusBarItem()
+        setupPopover()
+    }
+    
+    func setupStatusBarItem() {
+        statusBarItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        
+        if let button = statusBarItem?.button {
+            button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("app_name", comment: ""))
+            button.action = #selector(togglePopover)
+            button.target = self
+            
+            // 添加右键菜单
+            let menu = NSMenu()
+            menu.addItem(NSMenuItem(title: "设置", action: #selector(openPopover), keyEquivalent: ""))
+            menu.addItem(NSMenuItem(title: "关于", action: #selector(showAboutWindow), keyEquivalent: ""))
+            menu.addItem(NSMenuItem.separator())
+            menu.addItem(NSMenuItem(title: "退出", action: #selector(quitApp), keyEquivalent: "q"))
+            
+            // 设置菜单项的target
+            for item in menu.items {
+                item.target = self
+            }
+            
+            button.menu = menu
+        }
+    }
+    
+    func setupPopover() {
+        popover = NSPopover()
+        popover?.contentSize = NSSize(width: 600, height: 500)
+        popover?.behavior = .transient
+        
+        // 直接显示SettingsView作为主视图
+        let settingsView = SettingsView(onBack: {
+            // 不需要返回按钮的操作，因为SettingsView现在是主视图
+        })
+        let hostingController = NSHostingController(rootView: settingsView)
+        popover?.contentViewController = hostingController
+    }
+    
+    @objc func togglePopover() {
+        guard let popover = popover,
+              let button = statusBarItem?.button else { return }
+        
+        if popover.isShown {
+            popover.performClose(nil)
+        } else {
+            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        }
+    }
+    
+    @objc func openPopover() {
+        guard let popover = popover,
+              let button = statusBarItem?.button else { return }
+        
+        if !popover.isShown {
+            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        }
+    }
+    
+    @objc func showAboutWindow() {
+        // 如果关于窗口已经存在，则激活它
+        if let window = aboutWindow {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        
+        // 创建关于窗口
+        let aboutView = AboutView(onClose: { [weak self] in
+            self?.aboutWindow?.close()
+            self?.aboutWindow = nil
+        })
+        
+        let hostingController = NSHostingController(rootView: aboutView)
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 400, height: 400),
+            styleMask: [.titled, .closable],
+            backing: .buffered,
+            defer: false
+        )
+        
+        window.title = "关于 Switch"
+        window.center()
+        window.contentViewController = hostingController
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        
+        self.aboutWindow = window
+    }
+    
+    @objc func quitApp() {
+        // 确保应用程序完全退出
+        NSApp.terminate(self)
+    }
+}

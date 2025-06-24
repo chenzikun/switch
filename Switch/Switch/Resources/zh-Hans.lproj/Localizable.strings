@@ -1,0 +1,40 @@
+/* App name */
+"app_name" = "快速切换";
+
+/* Settings tabs */
+"default_config" = "默认配置";
+"manual_config" = "手动配置";
+
+/* Basic settings */
+"basic_settings" = "基本设置";
+"launch_at_login" = "登录时启动";
+"show_in_menu_bar" = "在菜单栏显示";
+
+/* Modifier keys */
+"dock_shortcut_panel" = "Dock快捷面板";
+"modifier_key_instruction" = "选择与数字键一起使用的修饰键";
+"shift_key" = "Shift键";
+"control_key" = "Control键";
+"option_key" = "Option键";
+"command_key" = "Command键";
+
+/* Manual config */
+"no_applications" = "没有应用程序";
+"add_application" = "添加应用";
+"click_to_set" = "点击设置";
+"file_selection_failed" = "文件选择失败";
+"cannot_access_file" = "无法访问文件";
+
+/* Shortcut recorder */
+"shortcut_recorder_title" = "录制快捷键";
+"shortcut_instruction" = "请按下您想使用的组合键";
+"waiting_for_keys" = "等待按键...";
+"cancel" = "取消";
+"confirm" = "确认";
+
+/* Navigation */
+"back_to_main" = "返回主界面";
+
+/* Menu items */
+"open_hotkey_manager" = "打开快捷键管理器";
+"quit" = "退出";
