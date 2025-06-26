@@ -6,3 +6,9 @@
 ./Switch.app
 ./快捷键管理器-v1.0.dmg
 
+/Switch/build/
+/Switch/build/Build/
+/Switch/build/Logs/
+/Switch/build/ModuleCache.noindex/
+/Switch/build/SDKStatCaches.noindex/
+/Switch/build/info.plist
