@@ -1,6 +1,8 @@
 ./codes
-./Switch/build
 ./Switch.app
+
+./Switch/build/*
 
 ./Switch.app
 ./快捷键管理器-v1.0.dmg
+
