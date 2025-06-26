@@ -24,5 +24,13 @@
     <string>public.app-category.utilities</string>
     <key>NSHumanReadableCopyright</key>
     <string>Copyright © 2023 Switch Team. All rights reserved.</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Switch需要控制其他应用程序以便在它们之间切换。</string>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>Switch需要辅助功能权限以监听全局快捷键并切换应用程序。</string>
 </dict>
 </plist>

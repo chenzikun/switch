@@ -26,6 +26,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var popover: NSPopover?
     var aboutWindow: NSWindow?
     private var hotKeyManager: HotKeyManager?
+    private var dockItemManager: DockItemManager?
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         // 隐藏Dock图标
@@ -33,6 +34,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         // 初始化热键管理器
         hotKeyManager = HotKeyManager.shared
+        
+        // 初始化Dock项目管理器
+        dockItemManager = DockItemManager.shared
         
         // 检查并请求辅助功能权限
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
@@ -47,12 +51,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusBarItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         
         if let button = statusBarItem?.button {
-            button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("app_name", comment: ""))
+            // 使用自定义MenuBarIcon作为状态栏图标
+            if let menuBarIcon = NSImage(named: "MenuBarIcon") {
+                // 设置为模板图像，以便在深色/浅色模式下自动调整颜色
+                menuBarIcon.isTemplate = true
+                button.image = menuBarIcon
+            } else {
+                // 如果找不到自定义图标，回退到系统图标
+                button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("app_name", comment: ""))
+            }
+            
             button.action = #selector(togglePopover)
             button.target = self
             
             // 添加右键菜单
             let menu = NSMenu()
+            
             menu.addItem(NSMenuItem(title: "设置", action: #selector(openPopover), keyEquivalent: ""))
             menu.addItem(NSMenuItem(title: "关于", action: #selector(showAboutWindow), keyEquivalent: ""))
             menu.addItem(NSMenuItem.separator())

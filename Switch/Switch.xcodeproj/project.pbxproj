@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1C0EECCD2E0AC2760020D5A9 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1C0EECCC2E0AC2760020D5A9 /* Info.plist */; };
+		1C0EECD52E0D09090020D5A9 /* DockItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0EECD42E0D09090020D5A9 /* DockItemManager.swift */; };
 		1C40B03D2E044C90005BF0F8 /* HotKeyRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B03C2E044C90005BF0F8 /* HotKeyRegistration.swift */; };
 		1C40B03F2E044CAE005BF0F8 /* KeyCodeMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B03E2E044CAE005BF0F8 /* KeyCodeMap.swift */; };
 		1C40B0412E044CBF005BF0F8 /* KeyCombo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0402E044CBF005BF0F8 /* KeyCombo.swift */; };
@@ -28,6 +29,10 @@
 
 /* Begin PBXFileReference section */
 		1C0EECCC2E0AC2760020D5A9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1C0EECCF2E0C27CE0020D5A9 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
+		1C0EECD02E0C28160020D5A9 /* switch-window.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = "switch-window.svg"; sourceTree = "<group>"; };
+		1C0EECD32E0CFD530020D5A9 /* switch-window.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = "switch-window.svg"; sourceTree = "<group>"; };
+		1C0EECD42E0D09090020D5A9 /* DockItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockItemManager.swift; sourceTree = "<group>"; };
 		1C40B03A2E044B00005BF0F8 /* Switch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Switch.entitlements; sourceTree = "<group>"; };
 		1C40B03C2E044C90005BF0F8 /* HotKeyRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyRegistration.swift; sourceTree = "<group>"; };
 		1C40B03E2E044CAE005BF0F8 /* KeyCodeMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCodeMap.swift; sourceTree = "<group>"; };
@@ -63,6 +68,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1C0EECCE2E0C27A70020D5A9 /* MenuBarIcon.imageset */ = {
+			isa = PBXGroup;
+			children = (
+				1C0EECCF2E0C27CE0020D5A9 /* Contents.json */,
+				1C0EECD02E0C28160020D5A9 /* switch-window.svg */,
+			);
+			path = MenuBarIcon.imageset;
+			sourceTree = "<group>";
+		};
+		1C0EECD22E0CFD2B0020D5A9 /* icons */ = {
+			isa = PBXGroup;
+			children = (
+				1C0EECD32E0CFD530020D5A9 /* switch-window.svg */,
+			);
+			path = icons;
+			sourceTree = "<group>";
+		};
 		1C40B03B2E044C50005BF0F8 /* KeyMaster */ = {
 			isa = PBXGroup;
 			children = (
@@ -80,6 +102,7 @@
 		1C40B04F2E0451C3005BF0F8 /* Assets.xcassets */ = {
 			isa = PBXGroup;
 			children = (
+				1C0EECCE2E0C27A70020D5A9 /* MenuBarIcon.imageset */,
 				1C40B0532E04523D005BF0F8 /* AppIcon.appiconset */,
 				1C40B0512E045207005BF0F8 /* AccentColor.colorset */,
 				1C40B0502E0451ED005BF0F8 /* Contents.json */,
@@ -172,6 +195,7 @@
 		1CFE8A7E2E041E98003C0AF2 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				1C0EECD22E0CFD2B0020D5A9 /* icons */,
 				1CEC73472E042BF100C8489B /* zh-Hans.lproj */,
 				1CEC733E2E042AC600C8489B /* en.lproj */,
 			);
@@ -184,6 +208,7 @@
 				1CFE8A892E04204F003C0AF2 /* ShortcutRecorder.swift */,
 				1CFE8A8B2E04206B003C0AF2 /* UserSettings.swift */,
 				1C40B0492E044D2F005BF0F8 /* HotKeyManager.swift */,
+				1C0EECD42E0D09090020D5A9 /* DockItemManager.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -270,6 +295,7 @@
 				1C40B03F2E044CAE005BF0F8 /* KeyCodeMap.swift in Sources */,
 				1C40B0432E044CCC005BF0F8 /* KeyMaster.swift in Sources */,
 				1C40B0452E044CD6005BF0F8 /* KeyMasterExample.swift in Sources */,
+				1C0EECD52E0D09090020D5A9 /* DockItemManager.swift in Sources */,
 				1C40B0472E044CE1005BF0F8 /* KeyMasterUtils.swift in Sources */,
 				1CFE8A5A2E041D48003C0AF2 /* SwitchApp.swift in Sources */,
 				1C40B04A2E044D2F005BF0F8 /* HotKeyManager.swift in Sources */,
