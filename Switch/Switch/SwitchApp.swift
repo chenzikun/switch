@@ -67,17 +67,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             // 添加右键菜单
             let menu = NSMenu()
             
-            menu.addItem(NSMenuItem(title: "设置", action: #selector(openPopover), keyEquivalent: ""))
-            menu.addItem(NSMenuItem(title: "关于", action: #selector(showAboutWindow), keyEquivalent: ""))
+            menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(openPopover), keyEquivalent: ""))
+            menu.addItem(NSMenuItem(title: NSLocalizedString("menu_about", comment: "About"), action: #selector(showAboutWindow), keyEquivalent: ""))
             menu.addItem(NSMenuItem.separator())
-            menu.addItem(NSMenuItem(title: "退出", action: #selector(quitApp), keyEquivalent: "q"))
+            menu.addItem(NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit"), action: #selector(quitApp), keyEquivalent: "q"))
             
             // 设置菜单项的target
             for item in menu.items {
                 item.target = self
             }
             
-            button.menu = menu
+            // 确保设置了右键菜单
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+            statusBarItem?.menu = menu
         }
     }
     

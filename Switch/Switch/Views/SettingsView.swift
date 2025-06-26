@@ -177,21 +177,13 @@ struct KeyboardStyleModifierSelector: View {
         VStack(spacing: 12) {
             // 第一行：Command 和 Option
             HStack(spacing: 12) {
-                ModifierKeyButton(
-                    key: .command,
-                    isSelected: userSettings.selectedModifierKey == .command
-                ) {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .command
-                    }
-                }
 
                 ModifierKeyButton(
-                    key: .option,
-                    isSelected: userSettings.selectedModifierKey == .option
+                    key: .shift,
+                    isSelected: userSettings.selectedModifierKey == .shift
                 ) {
                     withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .option
+                        userSettings.selectedModifierKey = .shift
                     }
                 }
 
@@ -210,11 +202,20 @@ struct KeyboardStyleModifierSelector: View {
                 }
 
                 ModifierKeyButton(
-                    key: .shift,
-                    isSelected: userSettings.selectedModifierKey == .shift
+                    key: .option,
+                    isSelected: userSettings.selectedModifierKey == .option
                 ) {
                     withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .shift
+                        userSettings.selectedModifierKey = .option
+                    }
+                }
+
+                ModifierKeyButton(
+                    key: .command,
+                    isSelected: userSettings.selectedModifierKey == .command
+                ) {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        userSettings.selectedModifierKey = .command
                     }
                 }
 

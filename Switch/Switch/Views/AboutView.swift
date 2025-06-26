@@ -45,19 +45,6 @@ struct AboutView: View {
                 .font(.caption)
                 .foregroundColor(.secondary)
                 .padding(.top, 20)
-            
-            // 关闭按钮
-            Button(action: onClose) {
-                Text("关闭")
-                    .font(.headline)
-                    .frame(width: 100, height: 36)
-                    .background(Color.blue)
-                    .foregroundColor(.white)
-                    .cornerRadius(18)
-            }
-            .buttonStyle(PlainButtonStyle())
-            .padding(.top, 20)
-            .padding(.bottom, 30)
         }
         .frame(width: 400, height: 400)
         .background(Color(NSColor.windowBackgroundColor))

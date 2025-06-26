@@ -37,4 +37,7 @@
 
 /* Menu items */
 "open_hotkey_manager" = "打开快捷键管理器";
+"menu_settings" = "设置";
+"menu_about" = "关于";
+"menu_quit" = "退出";
 "quit" = "退出";
