@@ -61,10 +61,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("app_name", comment: ""))
             }
             
-            button.action = #selector(togglePopover)
+            // 设置事件处理
+            button.action = #selector(handleStatusItemClick(_:))
             button.target = self
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             
-            // 添加右键菜单
+            // 准备右键菜单
             let menu = NSMenu()
             
             menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(openPopover), keyEquivalent: ""))
@@ -77,9 +79,37 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 item.target = self
             }
             
-            // 确保设置了右键菜单
-            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            statusBarItem?.menu = menu
+            // 保存菜单供右键点击时使用
+            statusBarItem?.menu = nil // 先清除菜单，防止系统默认行为
+            statusBarItem?.button?.menu = nil
+        }
+    }
+    
+    @objc func handleStatusItemClick(_ sender: NSStatusBarButton) {
+        // 获取当前事件
+        if let event = NSApp.currentEvent {
+            if event.type == .rightMouseUp {
+                // 右键点击，显示菜单
+                let menu = NSMenu()
+                
+                menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(openPopover), keyEquivalent: ""))
+                menu.addItem(NSMenuItem(title: NSLocalizedString("menu_about", comment: "About"), action: #selector(showAboutWindow), keyEquivalent: ""))
+                menu.addItem(NSMenuItem.separator())
+                menu.addItem(NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit"), action: #selector(quitApp), keyEquivalent: "q"))
+                
+                // 设置菜单项的target
+                for item in menu.items {
+                    item.target = self
+                }
+                
+                // 显示菜单
+                statusBarItem?.menu = menu
+                statusBarItem?.button?.performClick(nil)
+                statusBarItem?.menu = nil // 点击后清除，以防影响下次左键点击
+            } else {
+                // 左键点击，直接打开设置页面
+                togglePopover()
+            }
         }
     }
     
