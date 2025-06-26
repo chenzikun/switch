@@ -13,6 +13,7 @@
 /* Modifier keys */
 "dock_shortcut_panel" = "Dock快捷面板";
 "modifier_key_instruction" = "选择与数字键一起使用的修饰键";
+"no_modifier_key" = "无修饰键";
 "shift_key" = "Shift键";
 "control_key" = "Control键";
 "option_key" = "Option键";
@@ -41,3 +42,9 @@
 "menu_about" = "关于";
 "menu_quit" = "退出";
 "quit" = "退出";
+
+/* Hotkey control */
+"enable_hotkeys" = "启用快捷键";
+"disable_hotkeys" = "禁用快捷键";
+"hotkeys_enabled" = "快捷键已启用";
+"hotkeys_disabled" = "快捷键已禁用";

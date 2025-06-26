@@ -175,29 +175,48 @@ struct KeyboardStyleModifierSelector: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            // 第一行：Command 和 Option
+            // 第一行：Shift 和 None
             HStack(spacing: 12) {
-
                 ModifierKeyButton(
                     key: .shift,
                     isSelected: userSettings.selectedModifierKey == .shift
                 ) {
                     withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .shift
+                        // 如果已选中，点击则取消选择
+                        if userSettings.selectedModifierKey == .shift {
+                            userSettings.selectedModifierKey = .none
+                        } else {
+                            userSettings.selectedModifierKey = .shift
+                        }
+                    }
+                }
+                
+                ModifierKeyButton(
+                    key: .none,
+                    isSelected: userSettings.selectedModifierKey == .none
+                ) {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        // none选项总是将状态设置为none
+                        userSettings.selectedModifierKey = .none
                     }
                 }
 
                 Spacer()
             }
 
-            // 第二行：Control 和 Shift
+            // 第二行：Control、Option 和 Command
             HStack(spacing: 12) {
                 ModifierKeyButton(
                     key: .control,
                     isSelected: userSettings.selectedModifierKey == .control
                 ) {
                     withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .control
+                        // 如果已选中，点击则取消选择
+                        if userSettings.selectedModifierKey == .control {
+                            userSettings.selectedModifierKey = .none
+                        } else {
+                            userSettings.selectedModifierKey = .control
+                        }
                     }
                 }
 
@@ -206,7 +225,12 @@ struct KeyboardStyleModifierSelector: View {
                     isSelected: userSettings.selectedModifierKey == .option
                 ) {
                     withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .option
+                        // 如果已选中，点击则取消选择
+                        if userSettings.selectedModifierKey == .option {
+                            userSettings.selectedModifierKey = .none
+                        } else {
+                            userSettings.selectedModifierKey = .option
+                        }
                     }
                 }
 
@@ -215,7 +239,12 @@ struct KeyboardStyleModifierSelector: View {
                     isSelected: userSettings.selectedModifierKey == .command
                 ) {
                     withAnimation(.easeInOut(duration: 0.2)) {
-                        userSettings.selectedModifierKey = .command
+                        // 如果已选中，点击则取消选择
+                        if userSettings.selectedModifierKey == .command {
+                            userSettings.selectedModifierKey = .none
+                        } else {
+                            userSettings.selectedModifierKey = .command
+                        }
                     }
                 }
 
@@ -282,6 +311,7 @@ struct ModifierKeyButton: View {
         case .option: return "⌥"
         case .control: return "⌃"
         case .shift: return "⇧"
+        case .none: return "⊗"
         }
     }
 }
@@ -472,7 +502,7 @@ struct HotkeyAppRow: View {
             }
             .buttonStyle(PlainButtonStyle())
             .sheet(isPresented: $isEditingShortcut) {
-                ShortcutRecorderView(shortcut: shortcutBinding)
+                ShortcutRecorderView(shortcut: shortcutBinding, onDismiss: { isEditingShortcut = false })
                     .frame(minWidth: 300, minHeight: 200)
             }
 
@@ -510,9 +540,12 @@ struct HotkeyAppRow: View {
 
 struct ShortcutRecorderView: View {
     @Binding var shortcut: String
-    @Environment(\.dismiss) private var dismiss
+    @State private var presentationMode: Bool = false
     @StateObject private var recorder = ShortcutRecorder()
     @State private var conflictMessage: String? = nil
+    
+    // 为了兼容 macOS 11，增加一个用于关闭当前视图的处理函数
+    var onDismiss: (() -> Void)?
 
     var body: some View {
         ZStack {
@@ -582,7 +615,7 @@ struct ShortcutRecorderView: View {
                 HStack {
                     Button(action: {
                         recorder.stopRecording()
-                        dismiss()
+                        onDismiss?()
                     }) {
                         Text(NSLocalizedString("cancel", comment: ""))
                             .font(.system(size: 14, weight: .medium))
@@ -602,7 +635,7 @@ struct ShortcutRecorderView: View {
                     Button(action: {
                         shortcut = recorder.recordedShortcut
                         recorder.stopRecording()
-                        dismiss()
+                        onDismiss?()
                     }) {
                         Text(NSLocalizedString("confirm", comment: ""))
                             .font(.system(size: 14, weight: .medium))
@@ -638,7 +671,7 @@ struct ShortcutRecorderView: View {
             .onDisappear {
                 recorder.stopRecording()
             }
-            .onChange(of: recorder.recordedShortcut) { oldValue, newValue in
+            .onChange(of: recorder.recordedShortcut) { newValue in
                 if !newValue.isEmpty {
                     checkForConflicts(newValue)
                 } else {
@@ -674,6 +707,7 @@ struct ShortcutRecorderView: View {
 extension ModifierKey {
     var localizedKey: String {
         switch self {
+        case .none: return "no_modifier_key"
         case .shift: return "shift_key"
         case .control: return "control_key"
         case .option: return "option_key"
@@ -698,7 +732,7 @@ struct OpacityWithAnimation: ViewModifier {
 // MARK: - 预览
 struct ShortcutRecorderView_Previews: PreviewProvider {
     static var previews: some View {
-        ShortcutRecorderView(shortcut: .constant("⌘A"))
+        ShortcutRecorderView(shortcut: .constant("⌘A"), onDismiss: {})
             .frame(width: 300, height: 300)
     }
 }

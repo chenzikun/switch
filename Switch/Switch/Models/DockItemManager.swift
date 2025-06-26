@@ -60,6 +60,14 @@ class DockItemManager {
         
         // 获取选中的修饰键
         let modifierKey = userSettings.selectedModifierKey
+        
+        // 如果选择了none，则不注册任何快捷键
+        guard modifierKey != .none else {
+            print("没有选择修饰键，不注册Dock快捷键")
+            return
+        }
+        
+        // 确定使用的修饰符标志
         let modifier: NSEvent.ModifierFlags
         
         switch modifierKey {
@@ -71,6 +79,9 @@ class DockItemManager {
             modifier = .control
         case .shift:
             modifier = .shift
+        case .none:
+            // 这里理论上不会执行到，但为了代码完整性添加
+            return
         }
         
         // 为数字键1-9注册热键

@@ -83,7 +83,7 @@ final class UserSettings: ObservableObject {
 
 // MARK: - 修饰键枚举
 enum ModifierKey: String, Codable, CaseIterable {
-    case shift, control, option, command
+    case none, shift, control, option, command
 }
 
 // MARK: - 快捷键应用数据模型
