@@ -266,6 +266,12 @@ class DockItemManager {
     
     // 激活应用程序
     private func activateApplication(at path: String) {
+        // 检查全局开关，如果禁用则不执行操作
+        if !AppDelegate.isHotKeyEnabled {
+            print("热键功能已禁用，忽略快捷键操作")
+            return
+        }
+        
         // 检查路径是否有效
         guard FileManager.default.fileExists(atPath: path) else {
             print("应用程序路径不存在: \(path)")

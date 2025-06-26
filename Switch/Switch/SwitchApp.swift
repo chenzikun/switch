@@ -28,6 +28,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var hotKeyManager: HotKeyManager?
     private var dockItemManager: DockItemManager?
     
+    // 全局控制快捷键是否生效的开关
+    static var isHotKeyEnabled: Bool = true
+    
     func applicationDidFinishLaunching(_ notification: Notification) {
         // 隐藏Dock图标
         NSApp.setActivationPolicy(.accessory)

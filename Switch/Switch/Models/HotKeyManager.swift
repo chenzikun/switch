@@ -116,6 +116,12 @@ class HotKeyManager: ObservableObject {
     
     // 启动应用程序
     private func launchApplication(at path: String) {
+        // 检查全局开关，如果禁用则不执行操作
+        if !AppDelegate.isHotKeyEnabled {
+            print("热键功能已禁用，忽略快捷键操作")
+            return
+        }
+        
         let workspace = NSWorkspace.shared
         let url = URL(fileURLWithPath: path)
         
