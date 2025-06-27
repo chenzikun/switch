@@ -175,7 +175,7 @@ struct KeyboardStyleModifierSelector: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            // 第一行：Shift 和 None
+            // 第一行：Shift
             HStack(spacing: 12) {
                 ModifierKeyButton(
                     key: .shift,
@@ -188,16 +188,6 @@ struct KeyboardStyleModifierSelector: View {
                         } else {
                             userSettings.selectedModifierKey = .shift
                         }
-                    }
-                }
-                
-                ModifierKeyButton(
-                    key: .none,
-                    isSelected: userSettings.selectedModifierKey == .none
-                ) {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        // none选项总是将状态设置为none
-                        userSettings.selectedModifierKey = .none
                     }
                 }
 
