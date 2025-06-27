@@ -23,7 +23,7 @@ struct SwitchApp: App {
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     var statusBarItem: NSStatusItem?
-    var popover: NSPopover?
+    var settingsWindow: NSWindow?
     var aboutWindow: NSWindow?
     private var hotKeyManager: HotKeyManager?
     private var dockItemManager: DockItemManager?
@@ -47,7 +47,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         
         setupStatusBarItem()
-        setupPopover()
     }
     
     func setupStatusBarItem() {
@@ -72,7 +71,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             // 准备右键菜单
             let menu = NSMenu()
             
-            menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(openPopover), keyEquivalent: ""))
+            menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(showSettingsWindow), keyEquivalent: ""))
             menu.addItem(NSMenuItem(title: NSLocalizedString("menu_about", comment: "About"), action: #selector(showAboutWindow), keyEquivalent: ""))
             menu.addItem(NSMenuItem.separator())
             menu.addItem(NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit"), action: #selector(quitApp), keyEquivalent: "q"))
@@ -95,7 +94,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 // 右键点击，显示菜单
                 let menu = NSMenu()
                 
-                menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(openPopover), keyEquivalent: ""))
+                menu.addItem(NSMenuItem(title: NSLocalizedString("menu_settings", comment: "Settings"), action: #selector(showSettingsWindow), keyEquivalent: ""))
                 menu.addItem(NSMenuItem(title: NSLocalizedString("menu_about", comment: "About"), action: #selector(showAboutWindow), keyEquivalent: ""))
                 menu.addItem(NSMenuItem.separator())
                 menu.addItem(NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit"), action: #selector(quitApp), keyEquivalent: "q"))
@@ -110,43 +109,52 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 statusBarItem?.button?.performClick(nil)
                 statusBarItem?.menu = nil // 点击后清除，以防影响下次左键点击
             } else {
-                // 左键点击，直接打开设置页面
-                togglePopover()
+                // 左键点击，打开设置窗口
+                showSettingsWindow()
             }
         }
     }
     
-    func setupPopover() {
-        popover = NSPopover()
-        popover?.contentSize = NSSize(width: 600, height: 500)
-        popover?.behavior = .transient
+    @objc func showSettingsWindow() {
+        // 如果设置窗口已经存在，则激活它
+        if let window = settingsWindow {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
         
-        // 直接显示SettingsView作为主视图
+        // 创建设置窗口
         let settingsView = SettingsView(onBack: {
-            // 不需要返回按钮的操作，因为SettingsView现在是主视图
+            // 不需要返回按钮的操作
         })
+        
+        // 创建一个更大的窗口，设置NSView控制器
         let hostingController = NSHostingController(rootView: settingsView)
-        popover?.contentViewController = hostingController
-    }
-    
-    @objc func togglePopover() {
-        guard let popover = popover,
-              let button = statusBarItem?.button else { return }
+                
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 600, height: 700),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
         
-        if popover.isShown {
-            popover.performClose(nil)
-        } else {
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-        }
-    }
-    
-    @objc func openPopover() {
-        guard let popover = popover,
-              let button = statusBarItem?.button else { return }
+        // 设置窗口大小限制
+        window.minSize = NSSize(width: 600, height: 500)
+        window.maxSize = NSSize(width: 700, height: 1000)
         
-        if !popover.isShown {
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-        }
+        // 设置内容视图控制器
+        window.contentViewController = hostingController
+        
+        window.title = "Switch 设置"
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        
+        // 设置关闭窗口时的处理
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        
+        self.settingsWindow = window
     }
     
     @objc func showAboutWindow() {
@@ -183,5 +191,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func quitApp() {
         // 确保应用程序完全退出
         NSApp.terminate(self)
+    }
+}
+
+// 添加NSWindowDelegate扩展
+extension AppDelegate: NSWindowDelegate {
+    func windowWillClose(_ notification: Notification) {
+        if let window = notification.object as? NSWindow {
+            if window == settingsWindow {
+                settingsWindow = nil
+            } else if window == aboutWindow {
+                aboutWindow = nil
+            }
+        }
     }
 }
