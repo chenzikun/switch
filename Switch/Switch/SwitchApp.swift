@@ -132,15 +132,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let hostingController = NSHostingController(rootView: settingsView)
                 
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 600, height: 700),
+            contentRect: NSRect(x: 0, y: 0, width: 480, height: 600),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
         
         // 设置窗口大小限制
-        window.minSize = NSSize(width: 600, height: 500)
-        window.maxSize = NSSize(width: 700, height: 1000)
+        window.minSize = NSSize(width: 480, height: 600)
+        window.maxSize = NSSize(width: 560, height: 1200)
         
         // 设置内容视图控制器
         window.contentViewController = hostingController
