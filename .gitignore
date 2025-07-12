@@ -12,3 +12,5 @@
 /Switch/build/ModuleCache.noindex/
 /Switch/build/SDKStatCaches.noindex/
 /Switch/build/info.plist
+./.idea/*
+
