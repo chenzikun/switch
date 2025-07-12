@@ -4,6 +4,7 @@
 /* Settings tabs */
 "default_config" = "默认配置";
 "manual_config" = "手动配置";
+"license" = "授权许可";
 
 /* Basic settings */
 "basic_settings" = "基本设置";
@@ -48,3 +49,27 @@
 "disable_hotkeys" = "禁用快捷键";
 "hotkeys_enabled" = "快捷键已启用";
 "hotkeys_disabled" = "快捷键已禁用";
+
+/* License page */
+"license_settings" = "授权设置";
+"user_info" = "用户信息";
+"subscription_info" = "订阅信息";
+"no_subscription_info" = "暂无订阅信息";
+"manage_subscription" = "管理订阅";
+"logout" = "退出登录";
+"login_to_access" = "请登录以访问您的授权信息";
+"email" = "邮箱";
+"password" = "密码";
+"login" = "登录";
+"login_with_browser" = "浏览器登录";
+"no_account" = "没有账户？";
+"register" = "注册";
+"unknown_error" = "发生未知错误";
+"plan" = "计划";
+"expires_at" = "到期时间";
+"features" = "功能";
+"subscription_active" = "有效";
+"subscription_trial" = "试用";
+"subscription_expired" = "已过期";
+"subscription_canceled" = "已取消";
+"subscription_none" = "无订阅";

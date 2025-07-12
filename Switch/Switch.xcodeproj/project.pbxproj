@@ -17,6 +17,14 @@
 		1C40B0472E044CE1005BF0F8 /* KeyMasterUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0462E044CE1005BF0F8 /* KeyMasterUtils.swift */; };
 		1C40B04A2E044D2F005BF0F8 /* HotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C40B0492E044D2F005BF0F8 /* HotKeyManager.swift */; };
 		1C4D95712E042FDF00BF00F6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1C4D956F2E042FDF00BF00F6 /* Localizable.strings */; };
+		1C8DE20A2E2219E2001AE443 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2012E2219E2001AE443 /* AuthManager.swift */; };
+		1C8DE20B2E2219E2001AE443 /* AuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2022E2219E2001AE443 /* AuthModels.swift */; };
+		1C8DE20C2E2219E2001AE443 /* ConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2032E2219E2001AE443 /* ConfigManager.swift */; };
+		1C8DE20D2E2219E2001AE443 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2042E2219E2001AE443 /* Logger.swift */; };
+		1C8DE20E2E2219E2001AE443 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2052E2219E2001AE443 /* NetworkManager.swift */; };
+		1C8DE20F2E2219E2001AE443 /* NexusSDK.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2062E2219E2001AE443 /* NexusSDK.swift */; };
+		1C8DE2102E2219E2001AE443 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 1C8DE2072E2219E2001AE443 /* README.md */; };
+		1C8DE2112E2219E2001AE443 /* StorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8DE2082E2219E2001AE443 /* StorageManager.swift */; };
 		1CEC51742E042E4F001C3D22 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1CEC51722E042E4F001C3D22 /* Localizable.strings */; };
 		1CFE8A5A2E041D48003C0AF2 /* SwitchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A592E041D48003C0AF2 /* SwitchApp.swift */; };
 		1CFE8A632E041D49003C0AF2 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CFE8A622E041D49003C0AF2 /* Preview Assets.xcassets */; };
@@ -46,6 +54,14 @@
 		1C40B0522E045223005BF0F8 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
 		1C40B0542E045256005BF0F8 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
 		1C4D95702E042FDF00BF00F6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1C8DE2012E2219E2001AE443 /* AuthManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		1C8DE2022E2219E2001AE443 /* AuthModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthModels.swift; sourceTree = "<group>"; };
+		1C8DE2032E2219E2001AE443 /* ConfigManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigManager.swift; sourceTree = "<group>"; };
+		1C8DE2042E2219E2001AE443 /* Logger.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		1C8DE2052E2219E2001AE443 /* NetworkManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
+		1C8DE2062E2219E2001AE443 /* NexusSDK.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NexusSDK.swift; sourceTree = "<group>"; };
+		1C8DE2072E2219E2001AE443 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		1C8DE2082E2219E2001AE443 /* StorageManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StorageManager.swift; sourceTree = "<group>"; };
 		1CEC51732E042E4F001C3D22 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = Localizable.strings; sourceTree = "<group>"; };
 		1CFE8A562E041D48003C0AF2 /* Switch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Switch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1CFE8A592E041D48003C0AF2 /* SwitchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchApp.swift; sourceTree = "<group>"; };
@@ -126,6 +142,21 @@
 			path = AppIcon.appiconset;
 			sourceTree = "<group>";
 		};
+		1C8DE2092E2219E2001AE443 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				1C8DE2012E2219E2001AE443 /* AuthManager.swift */,
+				1C8DE2022E2219E2001AE443 /* AuthModels.swift */,
+				1C8DE2032E2219E2001AE443 /* ConfigManager.swift */,
+				1C8DE2042E2219E2001AE443 /* Logger.swift */,
+				1C8DE2052E2219E2001AE443 /* NetworkManager.swift */,
+				1C8DE2062E2219E2001AE443 /* NexusSDK.swift */,
+				1C8DE2072E2219E2001AE443 /* README.md */,
+				1C8DE2082E2219E2001AE443 /* StorageManager.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
 		1CEC733E2E042AC600C8489B /* en.lproj */ = {
 			isa = PBXGroup;
 			children = (
@@ -162,6 +193,7 @@
 			isa = PBXGroup;
 			children = (
 				1C40B04F2E0451C3005BF0F8 /* Assets.xcassets */,
+				1C8DE2092E2219E2001AE443 /* Auth */,
 				1C40B03B2E044C50005BF0F8 /* KeyMaster */,
 				1CFE8A882E04202B003C0AF2 /* Models */,
 				1CFE8A7E2E041E98003C0AF2 /* Resources */,
@@ -274,6 +306,7 @@
 			files = (
 				1C0EECCD2E0AC2760020D5A9 /* Info.plist in Resources */,
 				1CFE8A632E041D49003C0AF2 /* Preview Assets.xcassets in Resources */,
+				1C8DE2102E2219E2001AE443 /* README.md in Resources */,
 				1C4D95712E042FDF00BF00F6 /* Localizable.strings in Resources */,
 				1CEC51742E042E4F001C3D22 /* Localizable.strings in Resources */,
 			);
@@ -286,16 +319,23 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C8DE20E2E2219E2001AE443 /* NetworkManager.swift in Sources */,
 				1CFE8A792E041E39003C0AF2 /* AboutView.swift in Sources */,
+				1C8DE20B2E2219E2001AE443 /* AuthModels.swift in Sources */,
+				1C8DE2112E2219E2001AE443 /* StorageManager.swift in Sources */,
 				1C40B03D2E044C90005BF0F8 /* HotKeyRegistration.swift in Sources */,
 				1CFE8A7B2E041E5B003C0AF2 /* ContentView.swift in Sources */,
 				1CFE8A7D2E041E78003C0AF2 /* SettingsView.swift in Sources */,
+				1C8DE20A2E2219E2001AE443 /* AuthManager.swift in Sources */,
 				1C40B0412E044CBF005BF0F8 /* KeyCombo.swift in Sources */,
 				1CFE8A8C2E04206B003C0AF2 /* UserSettings.swift in Sources */,
 				1C40B03F2E044CAE005BF0F8 /* KeyCodeMap.swift in Sources */,
+				1C8DE20F2E2219E2001AE443 /* NexusSDK.swift in Sources */,
 				1C40B0432E044CCC005BF0F8 /* KeyMaster.swift in Sources */,
 				1C40B0452E044CD6005BF0F8 /* KeyMasterExample.swift in Sources */,
 				1C0EECD52E0D09090020D5A9 /* DockItemManager.swift in Sources */,
+				1C8DE20C2E2219E2001AE443 /* ConfigManager.swift in Sources */,
+				1C8DE20D2E2219E2001AE443 /* Logger.swift in Sources */,
 				1C40B0472E044CE1005BF0F8 /* KeyMasterUtils.swift in Sources */,
 				1CFE8A5A2E041D48003C0AF2 /* SwitchApp.swift in Sources */,
 				1C40B04A2E044D2F005BF0F8 /* HotKeyManager.swift in Sources */,
