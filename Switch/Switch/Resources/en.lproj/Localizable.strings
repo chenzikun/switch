@@ -1,0 +1,75 @@
+/* App name */
+"app_name" = "Switch";
+
+/* Settings tabs */
+"default_config" = "Default Config";
+"manual_config" = "Manual Config";
+"license" = "License";
+
+/* Basic settings */
+"basic_settings" = "Basic Settings";
+"launch_at_login" = "Launch at Login";
+"show_in_menu_bar" = "Show in Menu Bar";
+
+/* Modifier keys */
+"dock_shortcut_panel" = "Dock Shortcut Panel";
+"modifier_key_instruction" = "Select a modifier key to use with number keys";
+"no_modifier_key" = "No Modifier";
+"shift_key" = "Shift";
+"control_key" = "Control";
+"option_key" = "Option";
+"command_key" = "Command";
+
+/* Manual config */
+"no_applications" = "No Applications";
+"add_application" = "Add Application";
+"click_to_set" = "Click to Set";
+"file_selection_failed" = "File Selection Failed";
+"cannot_access_file" = "Cannot Access File";
+
+/* Shortcut recorder */
+"shortcut_recorder_title" = "Record Shortcut";
+"shortcut_instruction" = "Press the key combination you want to use";
+"waiting_for_keys" = "Waiting for keys...";
+"cancel" = "Cancel";
+"confirm" = "Confirm";
+
+/* Navigation */
+"back_to_main" = "Back to Main";
+
+/* Menu items */
+"open_hotkey_manager" = "Open HotKey Manager";
+"menu_settings" = "Settings";
+"menu_about" = "About";
+"menu_quit" = "Quit";
+"quit" = "Quit";
+
+/* Hotkey control */
+"enable_hotkeys" = "Enable Hotkeys";
+"disable_hotkeys" = "Disable Hotkeys";
+"hotkeys_enabled" = "Hotkeys Enabled";
+"hotkeys_disabled" = "Hotkeys Disabled";
+
+/* License page */
+"license_settings" = "License Settings";
+"user_info" = "User Information";
+"subscription_info" = "Subscription Information";
+"no_subscription_info" = "No subscription information available";
+"manage_subscription" = "Manage Subscription";
+"logout" = "Logout";
+"login_to_access" = "Please login to access your license information";
+"email" = "Email";
+"password" = "Password";
+"login" = "Login";
+"login_with_browser" = "Login with Browser";
+"no_account" = "Don't have an account?";
+"register" = "Register";
+"unknown_error" = "Unknown error occurred";
+"plan" = "Plan";
+"expires_at" = "Expires at";
+"features" = "Features";
+"subscription_active" = "Active";
+"subscription_trial" = "Trial";
+"subscription_expired" = "Expired";
+"subscription_canceled" = "Canceled";
+"subscription_none" = "None";

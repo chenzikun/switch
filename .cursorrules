@@ -1,0 +1,37 @@
+你是一个macos swiftui 专家
+
+# 项目结构
+
+```
+codes   # switch工程目录，也是你可以修改代码的地方
+├── Switch
+├── Readme.md # 项目说明
+Switch  # 工程文件, 给xcode使用，请勿修改代码
+
+```
+
+代码变更控制在xcode中，Switch下面的目录是给xcode使用，请勿修改这部分代码
+
+
+### 4.3 文件结构
+
+```
+codes/Switch/
+├── SwitchApp.swift       # 应用程序入口
+├── Views/                # 视图文件
+│   ├── SettingsView.swift
+│   └── AboutView.swift
+├── Models/               # 数据模型和业务逻辑
+│   ├── HotKeyManager.swift
+│   ├── UserSettings.swift
+│   └── ShortcutRecorder.swift
+├── KeyMaster/            # 热键管理框架
+│   ├── KeyMaster.swift
+│   ├── KeyCombo.swift
+│   ├── KeyCodeMap.swift
+│   ├── HotKeyRegistration.swift
+│   └── KeyMasterUtils.swift
+└── Resources/            # 资源文件
+    ├── en.lproj/         # 英文本地化
+    └── zh-Hans.lproj/    # 简体中文本地化
+```
