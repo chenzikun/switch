@@ -1,4 +1,4 @@
-./codes
+
 ./Switch.app
 
 ./Switch/build/*
@@ -13,4 +13,7 @@
 /Switch/build/SDKStatCaches.noindex/
 /Switch/build/info.plist
 ./.idea/*
+
+3rd/DDHotKey
+3rd/ShortcutRecorder
 

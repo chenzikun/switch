@@ -30,7 +30,7 @@ cp -r "$APP_SRC" "$APP_DEST"
 
 # 注入图标
 cp "$ROOT/Switch/Switch/AppIcon.icns" "$APP_DEST/Contents/Resources/AppIcon.icns"
-cp "$ROOT/switch.png" "$APP_DEST/Contents/Resources/switch.png"
+cp "$ROOT/assets/switch.png" "$APP_DEST/Contents/Resources/switch.png"
 
 codesign --force --sign - "$APP_DEST"
 

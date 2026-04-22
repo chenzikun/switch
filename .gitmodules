@@ -1,6 +1,6 @@
-[submodule "codes/DDHotKey"]
-	path = codes/DDHotKey
+[submodule "3rd/DDHotKey"]
+	path = 3rd/DDHotKey
 	url = https://github.com/chenzikun/DDHotKey.git
-[submodule "codes/ShortcutRecorder"]
-	path = codes/ShortcutRecorder
+[submodule "3rd/ShortcutRecorder"]
+	path = 3rd/ShortcutRecorder
 	url = https://github.com/JanX2/ShortcutRecorder.git

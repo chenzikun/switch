@@ -50,3 +50,5 @@ Switch/Switch/
     ├── en.lproj/
     └── zh-Hans.lproj/
 ```
+
+# 每次打包修改，请新增一个小版本，比如 v1.0.0，v1.0.1，v1.0.2，以此类推

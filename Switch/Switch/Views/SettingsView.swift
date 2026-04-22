@@ -61,6 +61,7 @@ struct SettingsView: View {
                             )
                             .foregroundColor(selectedTab == tab ? .white : .primary)
                             .cornerRadius(8)
+                            .contentShape(Rectangle())  // 整个区域都可点击
                         }
                         .buttonStyle(PlainButtonStyle())
                     }

@@ -24,10 +24,11 @@ public final class KeyMaster {
     /// 当前注册的所有热键
     private var registeredHotKeys: [String: HotKeyRegistration] = [:]
     
-    /// 全局事件监视器
-    private var globalEventMonitor: Any?
+    /// CGEventTap（可拦截并消费事件，防止穿透到其他应用）
+    private var eventTap: CFMachPort?
+    private var runLoopSource: CFRunLoopSource?
     
-    /// 本地事件监视器
+    /// 本地事件监视器（当前应用内按键）
     private var localEventMonitor: Any?
     
     /// 指示是否已经启动监听
@@ -217,18 +218,44 @@ public final class KeyMaster {
     private func startMonitoringIfNeeded() {
         guard !isMonitoring else { return }
         
-        // 设置全局事件监听器（监听所有应用程序的按键事件）
-        globalEventMonitor = NSEvent.addGlobalMonitorForEvents(
-            matching: [.keyDown, .flagsChanged]
-        ) { [weak self] event in
-            self?.handleKeyEvent(event)
+        // 使用 CGEventTap 拦截全局按键，匹配时消费事件（不穿透到其他应用）
+        let eventMask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
+        let tap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: eventMask,
+            callback: { proxy, type, event, refcon -> Unmanaged<CGEvent>? in
+                guard let refcon = refcon else { return Unmanaged.passRetained(event) }
+                let km = Unmanaged<KeyMaster>.fromOpaque(refcon).takeUnretainedValue()
+                return km.handleCGEvent(type: type, event: event)
+            },
+            userInfo: Unmanaged.passUnretained(self).toOpaque()
+        )
+        
+        if let tap = tap {
+            eventTap = tap
+            runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
+            CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
+            CGEvent.tapEnable(tap: tap, enable: true)
+        } else {
+            // 没有辅助功能权限时 CGEventTap 创建失败，回退到观察者模式
+            print("KeyMaster: CGEventTap 创建失败，请授予辅助功能权限")
         }
         
-        // 设置本地事件监听器（监听当前应用程序的按键事件）
-        localEventMonitor = NSEvent.addLocalMonitorForEvents(
-            matching: [.keyDown, .flagsChanged]
-        ) { [weak self] event in
-            self?.handleKeyEvent(event)
+        // 本地监听（处理当前 app 内的按键）
+        localEventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard let self = self else { return event }
+            let combo = KeyCombo(
+                keyCode: event.keyCode,
+                modifierFlags: event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            )
+            for registration in self.registeredHotKeys.values {
+                if registration.keyCombo == combo {
+                    registration.handler()
+                    return nil  // 消费事件
+                }
+            }
             return event
         }
         
@@ -239,9 +266,13 @@ public final class KeyMaster {
     private func stopMonitoring() {
         guard isMonitoring else { return }
         
-        if let globalMonitor = globalEventMonitor {
-            NSEvent.removeMonitor(globalMonitor)
-            globalEventMonitor = nil
+        if let tap = eventTap {
+            CGEvent.tapEnable(tap: tap, enable: false)
+            if let source = runLoopSource {
+                CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes)
+            }
+            eventTap = nil
+            runLoopSource = nil
         }
         
         if let localMonitor = localEventMonitor {
@@ -252,25 +283,30 @@ public final class KeyMaster {
         isMonitoring = false
     }
     
-    /// 处理键盘事件
-    /// - Parameter event: 键盘事件
-    private func handleKeyEvent(_ event: NSEvent) {
-        // 只处理keyDown事件，忽略flagsChanged事件
-        // 这样可以确保只有当用户按下非修饰键时才触发热键
-        guard event.type == .keyDown else { return }
+    /// 处理 CGEvent，匹配热键时返回 nil 消费事件，否则透传
+    private func handleCGEvent(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+        guard type == .keyDown else { return Unmanaged.passRetained(event) }
         
-        // 创建当前按键组合
-        let currentKeyCombo = KeyCombo(
-            keyCode: event.keyCode,
-            modifierFlags: event.modifierFlags.intersection(.deviceIndependentFlagsMask)
-        )
+        let keyCode = UInt16(event.getIntegerValueField(.keyboardEventKeycode))
+        let cgFlags = event.flags
         
-        // 查找匹配的热键并触发其处理程序
+        var modifiers: NSEvent.ModifierFlags = []
+        if cgFlags.contains(.maskCommand) { modifiers.insert(.command) }
+        if cgFlags.contains(.maskAlternate) { modifiers.insert(.option) }
+        if cgFlags.contains(.maskControl) { modifiers.insert(.control) }
+        if cgFlags.contains(.maskShift) { modifiers.insert(.shift) }
+        
+        let combo = KeyCombo(keyCode: keyCode, modifierFlags: modifiers)
+        
         for registration in registeredHotKeys.values {
-            if registration.keyCombo == currentKeyCombo {
-                registration.handler()
-                break
+            if registration.keyCombo == combo {
+                DispatchQueue.main.async {
+                    registration.handler()
+                }
+                return nil  // 消费事件，不穿透到其他应用
             }
         }
+        
+        return Unmanaged.passRetained(event)
     }
 } 
