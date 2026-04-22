@@ -44,6 +44,12 @@
 "menu_quit" = "Quit";
 "quit" = "Quit";
 
+/* Accessibility permission */
+"accessibility_granted" = "Accessibility permission granted, hotkeys are active";
+"accessibility_required" = "Accessibility Permission Required";
+"accessibility_hint" = "Without this permission, global hotkeys cannot detect keypresses. Please grant access in System Settings.";
+"go_to_settings" = "Grant Access";
+
 /* Hotkey control */
 "enable_hotkeys" = "Enable Hotkeys";
 "disable_hotkeys" = "Disable Hotkeys";

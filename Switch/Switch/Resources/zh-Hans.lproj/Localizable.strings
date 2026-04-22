@@ -44,6 +44,12 @@
 "menu_quit" = "退出";
 "quit" = "退出";
 
+/* Accessibility permission */
+"accessibility_granted" = "辅助功能权限已授权，快捷键可正常使用";
+"accessibility_required" = "需要辅助功能权限";
+"accessibility_hint" = "未授权时快捷键无法监听全局按键，请前往系统设置授权";
+"go_to_settings" = "去授权";
+
 /* Hotkey control */
 "enable_hotkeys" = "启用快捷键";
 "disable_hotkeys" = "禁用快捷键";

@@ -26,6 +26,10 @@ xcodebuild \
     -scheme Switch \
     -configuration Release \
     -derivedDataPath build \
+    CODE_SIGN_IDENTITY="-" \
+    CODE_SIGN_STYLE=Manual \
+    CODE_SIGN_ENTITLEMENTS="" \
+    DEVELOPMENT_TEAM="" \
     build
 
 if [ $? -eq 0 ]; then
@@ -37,9 +41,15 @@ if [ $? -eq 0 ]; then
     if [ -n "$APP_PATH" ]; then
         echo "📦 应用程序位置: $APP_PATH"
         
-        # 复制到当前目录
+        # 复制到当前目录（先删除旧的，避免嵌套）
+        rm -rf ../Switch.app
         cp -r "$APP_PATH" ../Switch.app
         echo "📁 已复制到父目录: ../Switch.app"
+        
+        # 使用 ad-hoc 签名（不含沙盒限制），确保在 M 芯片 Mac 上可运行
+        echo "✍️  重新签名应用（去除沙盒限制）..."
+        codesign --force --sign - ../Switch.app
+        echo "✅ 签名完成"
         
         # 确保本地化文件被正确复制
         echo "🌐 检查本地化文件..."

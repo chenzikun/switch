@@ -744,7 +744,7 @@ struct LicenseView: View {
     @State private var username = ""
     @State private var password = ""
     @State private var errorMessage = ""
-
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
@@ -752,7 +752,7 @@ struct LicenseView: View {
                 Text(NSLocalizedString("license_settings", comment: ""))
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundColor(.primary)
-
+                
                 if isAuthenticated {
                     // 已登录状态
                     authenticatedView
@@ -760,7 +760,7 @@ struct LicenseView: View {
                     // 未登录状态
                     notAuthenticatedView
                 }
-
+                
                 Spacer(minLength: 20)
             }
             .padding(20)
@@ -793,7 +793,7 @@ struct LicenseView: View {
             )
         }
     }
-
+    
     // 已认证视图
     private var authenticatedView: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -801,17 +801,17 @@ struct LicenseView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(NSLocalizedString("user_info", comment: ""))
                     .font(.system(size: 16, weight: .medium))
-
+                
                 if let user = currentUser {
                     userInfoCard(user)
                 }
             }
-
+            
             // 订阅信息
             VStack(alignment: .leading, spacing: 16) {
                 Text(NSLocalizedString("subscription_info", comment: ""))
                     .font(.system(size: 16, weight: .medium))
-
+                
                 if let details = subscriptionDetails {
                     subscriptionInfoCard(details)
                 } else {
@@ -820,7 +820,7 @@ struct LicenseView: View {
                         .font(.system(size: 14))
                 }
             }
-
+            
             // 操作按钮
             HStack(spacing: 16) {
                 Button(action: {
@@ -837,7 +837,7 @@ struct LicenseView: View {
                         .foregroundColor(.white)
                         .cornerRadius(6)
                 }
-
+                
                 Button(action: {
                     // 登出
                     NexusSDK.shared.logout { success in
@@ -866,14 +866,14 @@ struct LicenseView: View {
                 .stroke(Color(NSColor.gray.withAlphaComponent(0.2)), lineWidth: 1)
         )
     }
-
+    
     // 未认证视图
     private var notAuthenticatedView: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text(NSLocalizedString("login_to_access", comment: ""))
                 .font(.system(size: 14))
                 .foregroundColor(.secondary)
-
+            
             // 登录表单
             VStack(alignment: .leading, spacing: 12) {
                 // 错误信息
@@ -883,29 +883,29 @@ struct LicenseView: View {
                         .foregroundColor(.red)
                         .padding(.bottom, 4)
                 }
-
+                
                 // 用户名
                 VStack(alignment: .leading, spacing: 6) {
                     Text(NSLocalizedString("email", comment: ""))
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
-
+                    
                     TextField("", text: $username)
                         .textFieldStyle(RoundedBorderTextFieldStyle())
                         .frame(maxWidth: 300)
                 }
-
+                
                 // 密码
                 VStack(alignment: .leading, spacing: 6) {
                     Text(NSLocalizedString("password", comment: ""))
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
-
+                    
                     SecureField("", text: $password)
                         .textFieldStyle(RoundedBorderTextFieldStyle())
                         .frame(maxWidth: 300)
                 }
-
+                
                 // 登录按钮
                 HStack(spacing: 16) {
                     Button(action: performLogin) {
@@ -922,7 +922,7 @@ struct LicenseView: View {
                     .background(Color.blue)
                     .foregroundColor(.white)
                     .cornerRadius(6)
-
+                    
                     Button(action: performWebLogin) {
                         Text(NSLocalizedString("login_with_browser", comment: ""))
                     }
@@ -930,12 +930,12 @@ struct LicenseView: View {
                     .frame(height: 30)
                     .padding(.horizontal, 10)
                 }
-
+                
                 // 注册提示
                 HStack(spacing: 6) {
                     Text(NSLocalizedString("no_account", comment: ""))
                         .font(.system(size: 13))
-
+                    
                     Button(action: {
                         // 打开注册网页
                         if let url = URL(string: "https://nexus.example.com/register") {
@@ -961,7 +961,7 @@ struct LicenseView: View {
             )
         }
     }
-
+    
     // 用户信息卡片
     private func userInfoCard(_ user: UserProfile) -> some View {
         HStack(spacing: 16) {
@@ -970,29 +970,29 @@ struct LicenseView: View {
                 Circle()
                     .fill(Color.blue.opacity(0.2))
                     .frame(width: 50, height: 50)
-
+                
                 Text(String(user.name.prefix(1).uppercased()))
                     .font(.system(size: 20, weight: .medium))
                     .foregroundColor(.blue)
             }
-
+            
             // 用户详情
             VStack(alignment: .leading, spacing: 4) {
                 Text(user.name)
                     .font(.system(size: 15, weight: .medium))
-
+                
                 Text(user.email)
                     .font(.system(size: 13))
                     .foregroundColor(.secondary)
             }
-
+            
             Spacer()
         }
         .padding(12)
         .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
         .cornerRadius(8)
     }
-
+    
     // 订阅信息卡片
     private func subscriptionInfoCard(_ details: AuthorizationResult) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -1001,48 +1001,48 @@ struct LicenseView: View {
                 Circle()
                     .fill(statusColor(details.subscriptionStatus))
                     .frame(width: 10, height: 10)
-
+                
                 Text(subscriptionStatusText(details.subscriptionStatus))
                     .font(.system(size: 14, weight: .medium))
             }
-
+            
             // 订阅计划
             if let plan = details.plan {
                 HStack {
                     Text(NSLocalizedString("plan", comment: "") + ":")
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
-
+                    
                     Text(plan)
                         .font(.system(size: 13, weight: .medium))
                 }
             }
-
+            
             // 到期时间
             if let expiresAt = details.expiresAt {
                 HStack {
                     Text(NSLocalizedString("expires_at", comment: "") + ":")
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
-
+                    
                     Text(formatDate(expiresAt))
                         .font(.system(size: 13, weight: .medium))
                 }
             }
-
+            
             // 功能列表
             if !details.features.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(NSLocalizedString("features", comment: "") + ":")
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
-
+                    
                     ForEach(details.features, id: \.self) { feature in
                         HStack(spacing: 6) {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 12))
                                 .foregroundColor(.green)
-
+                            
                             Text(feature)
                                 .font(.system(size: 13))
                         }
@@ -1054,18 +1054,18 @@ struct LicenseView: View {
         .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
         .cornerRadius(8)
     }
-
+    
     // 执行登录
     private func performLogin() {
         guard !username.isEmpty && !password.isEmpty else { return }
-
+        
         isLoggingIn = true
         errorMessage = ""
-
+        
         NexusSDK.shared.loginWithCredentials(username: username, password: password) { result in
             DispatchQueue.main.async {
                 isLoggingIn = false
-
+                
                 if result.success {
                     refreshAuthState()
                 } else if let error = result.error {
@@ -1076,30 +1076,30 @@ struct LicenseView: View {
             }
         }
     }
-
+    
     // 执行网页登录
     private func performWebLogin() {
         isLoggingIn = true
         errorMessage = ""
-
+        
         let result = NexusSDK.shared.login()
-
+        
         DispatchQueue.main.async {
             isLoggingIn = false
-
+            
             if !result.success, let error = result.error {
                 errorMessage = error.localizedDescription
             }
         }
     }
-
+    
     // 刷新认证状态
     private func refreshAuthState() {
         isAuthenticated = NexusSDK.shared.isAuthenticated
         currentUser = NexusSDK.shared.currentUser
         subscriptionDetails = NexusSDK.shared.getSubscriptionDetails()
     }
-
+    
     // 格式化日期
     private func formatDate(_ date: Date) -> String {
         let formatter = DateFormatter()
@@ -1107,7 +1107,7 @@ struct LicenseView: View {
         formatter.timeStyle = .none
         return formatter.string(from: date)
     }
-
+    
     // 订阅状态颜色
     private func statusColor(_ status: SubscriptionStatus) -> Color {
         switch status {
@@ -1121,7 +1121,7 @@ struct LicenseView: View {
             return .gray
         }
     }
-
+    
     // 订阅状态文本
     private func subscriptionStatusText(_ status: SubscriptionStatus) -> String {
         switch status {

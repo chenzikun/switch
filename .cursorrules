@@ -3,35 +3,50 @@
 # 项目结构
 
 ```
-codes   # switch工程目录，也是你可以修改代码的地方
-├── Switch
-├── Readme.md # 项目说明
-Switch  # 工程文件, 给xcode使用，请勿修改代码
-
+Switch/                    # Xcode 工程 + 唯一源码目录（直接在这里修改代码）
+├── Switch.xcodeproj/
+└── Switch/                # 应用源码
+codes/                     # 第三方库（git submodule）和文档
+├── DDHotKey/              # submodule: https://github.com/chenzikun/DDHotKey
+├── ShortcutRecorder/      # submodule: https://github.com/JanX2/ShortcutRecorder
+└── Readme.md
+build.sh                   # 一键构建并打包 DMG
 ```
 
-代码变更控制在xcode中，Switch下面的目录是给xcode使用，请勿修改这部分代码
+## 代码修改规则
 
+**直接修改 `Switch/Switch/` 下的文件**，这是唯一的源码目录，Xcode 直接编译它。
 
-### 4.3 文件结构
+## 打包方式
+
+```bash
+/bin/zsh build.sh
+```
+
+会自动构建并生成 `快捷键管理器-vX.X.dmg`。
+
+## 文件结构
 
 ```
-codes/Switch/
-├── SwitchApp.swift       # 应用程序入口
-├── Views/                # 视图文件
+Switch/Switch/
+├── SwitchApp.swift         # 应用程序入口、AppDelegate、状态栏
+├── Views/                  # 视图文件
 │   ├── SettingsView.swift
-│   └── AboutView.swift
-├── Models/               # 数据模型和业务逻辑
+│   ├── AboutView.swift
+│   └── ContentView.swift
+├── Models/                 # 数据模型和业务逻辑
 │   ├── HotKeyManager.swift
 │   ├── UserSettings.swift
-│   └── ShortcutRecorder.swift
-├── KeyMaster/            # 热键管理框架
+│   ├── ShortcutRecorder.swift
+│   └── DockItemManager.swift
+├── KeyMaster/              # 热键管理框架
 │   ├── KeyMaster.swift
 │   ├── KeyCombo.swift
 │   ├── KeyCodeMap.swift
 │   ├── HotKeyRegistration.swift
 │   └── KeyMasterUtils.swift
-└── Resources/            # 资源文件
-    ├── en.lproj/         # 英文本地化
-    └── zh-Hans.lproj/    # 简体中文本地化
+├── Auth/                   # 鉴权相关（暂不启用）
+└── Resources/              # 资源文件
+    ├── en.lproj/
+    └── zh-Hans.lproj/
 ```

@@ -29,7 +29,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var dockItemManager: DockItemManager?
     
     // 全局控制快捷键是否生效的开关
-    static var isHotKeyEnabled: Bool = false
+    static var isHotKeyEnabled: Bool = true
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         // 隐藏Dock图标
@@ -41,9 +41,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // 初始化Dock项目管理器
         dockItemManager = DockItemManager.shared
         
-        // 检查并请求辅助功能权限
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            self?.hotKeyManager?.requestAccessibilityPermission()
+        // 检查辅助功能权限，仅打印日志，不弹窗
+        if !AXIsProcessTrusted() {
+            print("提示：需要辅助功能权限才能使用全局快捷键")
         }
         
         setupStatusBarItem()
@@ -54,12 +54,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         if let button = statusBarItem?.button {
             // 使用自定义MenuBarIcon作为状态栏图标
-            if let menuBarIcon = NSImage(named: "MenuBarIcon") {
-                // 设置为模板图像，以便在深色/浅色模式下自动调整颜色
-                menuBarIcon.isTemplate = true
+            if let iconPath = Bundle.main.path(forResource: "switch", ofType: "png"),
+               let menuBarIcon = NSImage(contentsOfFile: iconPath) {
+                menuBarIcon.isTemplate = false
+                menuBarIcon.size = NSSize(width: 18, height: 18)
+                button.image = menuBarIcon
+            } else if let menuBarIcon = NSImage(named: "MenuBarIcon") {
+                menuBarIcon.isTemplate = false
                 button.image = menuBarIcon
             } else {
-                // 如果找不到自定义图标，回退到系统图标
                 button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("app_name", comment: ""))
             }
             
