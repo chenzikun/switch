@@ -34,6 +34,11 @@ public final class KeyMaster {
     /// 指示是否已经启动监听
     private var isMonitoring = false
     
+    /// 录制快捷键时暂停热键处理（含本地监听器，否则设置窗口内按键仍会被吞）
+    private var hotkeyHandlingPaused = false
+    private var recordingPauseDepth = 0
+    private let recordingPauseLock = NSLock()
+    
     // MARK: - 初始化
     
     private init() {
@@ -174,6 +179,32 @@ public final class KeyMaster {
         stopMonitoring()
     }
     
+    /// 录制快捷键时暂停拦截（支持嵌套调用：多次 pause 需同等次数 resume）
+    public func pauseForRecording() {
+        recordingPauseLock.lock()
+        recordingPauseDepth += 1
+        let depth = recordingPauseDepth
+        recordingPauseLock.unlock()
+        guard depth == 1 else { return }
+        hotkeyHandlingPaused = true
+        if let tap = eventTap {
+            CGEvent.tapEnable(tap: tap, enable: false)
+        }
+    }
+    
+    /// 录制结束后恢复拦截
+    public func resumeAfterRecording() {
+        recordingPauseLock.lock()
+        recordingPauseDepth = max(0, recordingPauseDepth - 1)
+        let depth = recordingPauseDepth
+        recordingPauseLock.unlock()
+        guard depth == 0 else { return }
+        hotkeyHandlingPaused = false
+        if let tap = eventTap {
+            CGEvent.tapEnable(tap: tap, enable: true)
+        }
+    }
+    
     /// 检查是否已注册指定的热键组合
     /// - Parameter keyCombo: 要检查的热键组合
     /// - Returns: 是否已注册
@@ -246,6 +277,9 @@ public final class KeyMaster {
         // 本地监听（处理当前 app 内的按键）
         localEventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self = self else { return event }
+            if self.hotkeyHandlingPaused {
+                return event
+            }
             let combo = KeyCombo(
                 keyCode: event.keyCode,
                 modifierFlags: event.modifierFlags.intersection(.deviceIndependentFlagsMask)
@@ -280,11 +314,19 @@ public final class KeyMaster {
             localEventMonitor = nil
         }
         
+        recordingPauseLock.lock()
+        recordingPauseDepth = 0
+        recordingPauseLock.unlock()
+        hotkeyHandlingPaused = false
+        
         isMonitoring = false
     }
     
     /// 处理 CGEvent，匹配热键时返回 nil 消费事件，否则透传
     private func handleCGEvent(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+        if hotkeyHandlingPaused {
+            return Unmanaged.passRetained(event)
+        }
         guard type == .keyDown else { return Unmanaged.passRetained(event) }
         
         let keyCode = UInt16(event.getIntegerValueField(.keyboardEventKeycode))

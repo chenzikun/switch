@@ -23,7 +23,7 @@ build.sh                   # 一键构建并打包 DMG
 /bin/zsh build.sh
 ```
 
-会自动构建并生成 `快捷键管理器-vX.X.dmg`。
+会自动构建并生成 `dist/快捷键管理器-vX.X.dmg` 与 `dist/Switch.app`。
 
 ## 文件结构
 

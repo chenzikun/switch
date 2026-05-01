@@ -6,8 +6,8 @@
 echo "📦 开始创建DMG安装包..."
 
 # 检查.app文件是否存在
-if [ ! -d "../Switch.app" ]; then
-    echo "❌ 错误: 未找到 Switch.app 文件"
+if [ ! -d "../dist/Switch.app" ]; then
+    echo "❌ 错误: 未找到 dist/Switch.app（请先构建应用）"
     echo "请先运行 ./build-app.sh 构建应用程序"
     exit 1
 fi
@@ -15,8 +15,9 @@ fi
 # 设置变量
 APP_NAME="Switch"
 DMG_NAME="快捷键管理器-v1.0"
-TEMP_DIR="../dmg_temp"
-DMG_FILE="../${DMG_NAME}.dmg"
+mkdir -p "../dist"
+TEMP_DIR="../dist/dmg_temp"
+DMG_FILE="../dist/${DMG_NAME}.dmg"
 
 # 清理之前的临时文件
 rm -rf "$TEMP_DIR"
@@ -28,10 +29,10 @@ mkdir -p "$TEMP_DIR"
 echo "📁 准备DMG内容..."
 
 # 复制应用程序到临时目录
-cp -r "../Switch.app" "$TEMP_DIR/"
+cp -r "../dist/Switch.app" "$TEMP_DIR/"
 
 # 创建Applications快捷方式
-ln -s /Applications "$TEMP_DIR/Applications"
+ln -sf /Applications "$TEMP_DIR/Applications"
 
 # 创建自定义背景图片（如果需要）
 mkdir -p "$TEMP_DIR/.background"
@@ -69,7 +70,7 @@ hdiutil create -volname "$DMG_NAME" \
 
 if [ $? -eq 0 ]; then
     echo "✅ DMG创建成功！"
-    echo "📦 文件位置: $(cd .. && pwd)/$DMG_NAME.dmg"
+    echo "📦 文件位置: $(cd .. && pwd)/dist/$DMG_NAME.dmg"
     echo "📊 文件大小: $(du -h "$DMG_FILE" | cut -f1)"
     
     # 清理临时文件

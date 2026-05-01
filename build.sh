@@ -22,8 +22,9 @@ xcodebuild \
     build | grep -E "error:|BUILD SUCCEEDED|BUILD FAILED" | grep -v "^$"
 
 echo "=== 打包 app ==="
+mkdir -p "$ROOT/dist"
 APP_SRC=$(find "$ROOT/Switch/build" -name "Switch.app" -type d | head -1)
-APP_DEST="$ROOT/Switch.app"
+APP_DEST="$ROOT/dist/Switch.app"
 
 rm -rf "$APP_DEST"
 cp -r "$APP_SRC" "$APP_DEST"
@@ -35,13 +36,13 @@ cp "$ROOT/assets/switch.png" "$APP_DEST/Contents/Resources/switch.png"
 codesign --force --sign - "$APP_DEST"
 
 echo "=== 打包 DMG ==="
-DMG_FILE="$ROOT/${DMG_NAME}.dmg"
-TEMP_DIR="$ROOT/dmg_temp"
+DMG_FILE="$ROOT/dist/${DMG_NAME}.dmg"
+TEMP_DIR="$ROOT/dist/dmg_temp"
 
 rm -rf "$DMG_FILE" "$TEMP_DIR"
 mkdir -p "$TEMP_DIR"
 cp -r "$APP_DEST" "$TEMP_DIR/"
-ln -s /Applications "$TEMP_DIR/Applications"
+ln -sf /Applications "$TEMP_DIR/Applications"
 
 hdiutil create -volname "$DMG_NAME" \
     -srcfolder "$TEMP_DIR" \

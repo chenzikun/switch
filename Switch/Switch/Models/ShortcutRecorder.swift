@@ -12,30 +12,34 @@ class ShortcutRecorder: ObservableObject {
     private var pressedModifiers: NSEvent.ModifierFlags = []
     private var pressedKey: String = ""
     
-    init() {
-        // 初始化时自动开始录制
-        startRecording()
+    /// 仅移除本地监听器（不触碰 KeyMaster 暂停状态）
+    private func removeEventMonitorIfNeeded() {
+        if let monitor = eventMonitor {
+            NSEvent.removeMonitor(monitor)
+            eventMonitor = nil
+        }
     }
     
+    /// 在视图出现时调用；会先清理旧 monitor，避免 init + onAppear 双重注册导致监听器泄漏
     func startRecording() {
+        removeEventMonitorIfNeeded()
+        
         isRecording = true
         recordedShortcut = ""
         displayShortcut = NSLocalizedString("waiting_for_keys", comment: "")
         
+        KeyMaster.shared.pauseForRecording()
+        
         eventMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             self?.handleKeyEvent(event)
-            return nil // 阻止事件继续传播
+            return nil
         }
     }
     
     func stopRecording() {
         isRecording = false
-        
-        // 移除事件监听器
-        if let monitor = eventMonitor {
-            NSEvent.removeMonitor(monitor)
-            eventMonitor = nil
-        }
+        removeEventMonitorIfNeeded()
+        KeyMaster.shared.resumeAfterRecording()
     }
     
     private func handleKeyEvent(_ event: NSEvent) {
