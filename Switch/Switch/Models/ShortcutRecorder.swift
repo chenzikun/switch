@@ -12,7 +12,7 @@ class ShortcutRecorder: ObservableObject {
     private var pressedModifiers: NSEvent.ModifierFlags = []
     private var pressedKey: String = ""
     
-    /// 仅移除本地监听器（不触碰 KeyMaster 暂停状态）
+    /// 仅移除本地监听器；KeyMaster 的暂停/恢复由 `beginShortcutCaptureSession` / `endShortcutCaptureSession` 成对管理
     private func removeEventMonitorIfNeeded() {
         if let monitor = eventMonitor {
             NSEvent.removeMonitor(monitor)
@@ -28,8 +28,8 @@ class ShortcutRecorder: ObservableObject {
         recordedShortcut = ""
         displayShortcut = NSLocalizedString("waiting_for_keys", comment: "")
         
-        KeyMaster.shared.pauseForRecording()
-        
+        KeyMaster.shared.beginShortcutCaptureSession()
+
         eventMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             self?.handleKeyEvent(event)
             return nil
@@ -39,7 +39,7 @@ class ShortcutRecorder: ObservableObject {
     func stopRecording() {
         isRecording = false
         removeEventMonitorIfNeeded()
-        KeyMaster.shared.resumeAfterRecording()
+        KeyMaster.shared.endShortcutCaptureSession()
     }
     
     private func handleKeyEvent(_ event: NSEvent) {

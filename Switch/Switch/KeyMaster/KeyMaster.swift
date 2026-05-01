@@ -34,10 +34,17 @@ public final class KeyMaster {
     /// 指示是否已经启动监听
     private var isMonitoring = false
     
-    /// 录制快捷键时暂停热键处理（含本地监听器，否则设置窗口内按键仍会被吞）
-    private var hotkeyHandlingPaused = false
-    private var recordingPauseDepth = 0
-    private let recordingPauseLock = NSLock()
+    /// 录制快捷键时仅「跳过已注册热键的匹配与消费」，不关闭 CGEventTap。
+    /// 关闭 Tap 会与系统 `tapDisabledByUserInput` 等机制叠加，易导致输入框焦点下全局热键永久失效。
+    private var recordingSuspensionDepth = 0
+    private let recordingLock = NSLock()
+
+    private var suppressHotkeyMatching: Bool {
+        recordingLock.lock()
+        let on = recordingSuspensionDepth > 0
+        recordingLock.unlock()
+        return on
+    }
     
     // MARK: - 初始化
     
@@ -179,30 +186,33 @@ public final class KeyMaster {
         stopMonitoring()
     }
     
-    /// 录制快捷键时暂停拦截（支持嵌套调用：多次 pause 需同等次数 resume）
+    /// 录制时增加一层「不匹配热键」计数（可嵌套；不操作 CGEventTap）。
     public func pauseForRecording() {
-        recordingPauseLock.lock()
-        recordingPauseDepth += 1
-        let depth = recordingPauseDepth
-        recordingPauseLock.unlock()
-        guard depth == 1 else { return }
-        hotkeyHandlingPaused = true
-        if let tap = eventTap {
-            CGEvent.tapEnable(tap: tap, enable: false)
-        }
+        recordingLock.lock()
+        recordingSuspensionDepth += 1
+        recordingLock.unlock()
     }
-    
-    /// 录制结束后恢复拦截
+
+    /// 录制结束减少一层计数。
     public func resumeAfterRecording() {
-        recordingPauseLock.lock()
-        recordingPauseDepth = max(0, recordingPauseDepth - 1)
-        let depth = recordingPauseDepth
-        recordingPauseLock.unlock()
-        guard depth == 0 else { return }
-        hotkeyHandlingPaused = false
-        if let tap = eventTap {
-            CGEvent.tapEnable(tap: tap, enable: true)
-        }
+        recordingLock.lock()
+        recordingSuspensionDepth = max(0, recordingSuspensionDepth - 1)
+        recordingLock.unlock()
+    }
+
+    /// 开始新一轮快捷键录制 UI：清零异常遗留的嵌套，再挂一层暂停（仍不关 Tap）。
+    public func beginShortcutCaptureSession() {
+        recordingLock.lock()
+        recordingSuspensionDepth = 0
+        recordingLock.unlock()
+        pauseForRecording()
+    }
+
+    /// 结束录制 UI：强制退出所有「录制暂停」层，避免 onAppear 重复等导致计数泄漏。
+    public func endShortcutCaptureSession() {
+        recordingLock.lock()
+        recordingSuspensionDepth = 0
+        recordingLock.unlock()
     }
     
     /// 检查是否已注册指定的热键组合
@@ -249,8 +259,10 @@ public final class KeyMaster {
     private func startMonitoringIfNeeded() {
         guard !isMonitoring else { return }
         
-        // 使用 CGEventTap 拦截全局按键，匹配时消费事件（不穿透到其他应用）
+        // keyDown：匹配热键；tapDisabled*：系统停用 Tap 时必须在此回调里重新 enable，否则热键会「突然全部失效」
         let eventMask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
+            | (1 << CGEventType.tapDisabledByTimeout.rawValue)
+            | (1 << CGEventType.tapDisabledByUserInput.rawValue)
         let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
@@ -273,11 +285,11 @@ public final class KeyMaster {
             // 没有辅助功能权限时 CGEventTap 创建失败，回退到观察者模式
             print("KeyMaster: CGEventTap 创建失败，请授予辅助功能权限")
         }
-        
-        // 本地监听（处理当前 app 内的按键）
+
+        // 本地监听：与 CGEventTap 并存，本应用内按键也可匹配；录制时仅跳过匹配（不关 Tap），按键交给 ShortcutRecorder。
         localEventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self = self else { return event }
-            if self.hotkeyHandlingPaused {
+            if self.suppressHotkeyMatching {
                 return event
             }
             let combo = KeyCombo(
@@ -287,7 +299,7 @@ public final class KeyMaster {
             for registration in self.registeredHotKeys.values {
                 if registration.keyCombo == combo {
                     registration.handler()
-                    return nil  // 消费事件
+                    return nil
                 }
             }
             return event
@@ -314,17 +326,23 @@ public final class KeyMaster {
             localEventMonitor = nil
         }
         
-        recordingPauseLock.lock()
-        recordingPauseDepth = 0
-        recordingPauseLock.unlock()
-        hotkeyHandlingPaused = false
-        
+        recordingLock.lock()
+        recordingSuspensionDepth = 0
+        recordingLock.unlock()
+
         isMonitoring = false
     }
     
     /// 处理 CGEvent，匹配热键时返回 nil 消费事件，否则透传
     private func handleCGEvent(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
-        if hotkeyHandlingPaused {
+        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            if let tap = eventTap {
+                CGEvent.tapEnable(tap: tap, enable: true)
+            }
+            return nil
+        }
+
+        if suppressHotkeyMatching {
             return Unmanaged.passRetained(event)
         }
         guard type == .keyDown else { return Unmanaged.passRetained(event) }
