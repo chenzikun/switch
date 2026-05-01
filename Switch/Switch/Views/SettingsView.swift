@@ -4,6 +4,7 @@ struct SettingsView: View {
     let onBack: () -> Void
     @State private var selectedTab: SettingsTab = .defaultConfig
     @StateObject private var userSettings = UserSettings.shared
+    @Environment(\.colorScheme) private var colorScheme
 
     enum SettingsTab: String, CaseIterable {
         case defaultConfig = "default_config"
@@ -23,18 +24,51 @@ struct SettingsView: View {
         }
     }
 
+    @ViewBuilder
+    private func tabSelectionBackground(isSelected: Bool) -> some View {
+        if isSelected {
+            if #available(macOS 12.0, *) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(.regularMaterial)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(LiquidGlassPalette.materialChromaWash(for: colorScheme))
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(LiquidGlassPalette.rimStrokePrimary(for: colorScheme), lineWidth: 0.75)
+                }
+            } else {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(
+                        colorScheme == .light
+                            ? LiquidGlassPalette.tabSelectedSolidFill(for: colorScheme)
+                            : Color(NSColor.selectedContentBackgroundColor).opacity(0.65)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(
+                                colorScheme == .light
+                                    ? LiquidGlassPalette.tabSelectedLegacyStroke(for: colorScheme)
+                                    : Color(NSColor.separatorColor),
+                                lineWidth: 0.5
+                            )
+                    )
+            }
+        } else {
+            Color.clear
+        }
+    }
+
     var body: some View {
         ZStack {
-            // 背景
-            Color(NSColor.windowBackgroundColor)
+            LiquidGlassWindowBackdrop()
                 .edgesIgnoringSafeArea(.all)
 
             VStack(spacing: 0) {
-                // 标签页选择器
-                HStack(spacing: 0) {
+                // 标签页选择器（液态玻璃槽 + 选中项玻璃高亮）
+                HStack(spacing: 4) {
                     ForEach(SettingsTab.allCases, id: \.self) { tab in
                         Button(action: {
-                            withAnimation(.easeInOut(duration: 0.2)) {
+                            withAnimation(.easeInOut(duration: 0.22)) {
                                 selectedTab = tab
                             }
                         }) {
@@ -42,34 +76,23 @@ struct SettingsView: View {
                                 Image(systemName: tab.icon)
                                     .font(.system(size: 14))
                                 Text(tab.localizedString)
-                                    .font(.system(size: 14, weight: .medium))
+                                    .font(.system(size: 14, weight: selectedTab == tab ? .semibold : .regular))
                             }
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(
-                                Group {
-                                    if selectedTab == tab {
-                                        LinearGradient(
-                                            gradient: Gradient(colors: [Color.blue.opacity(0.7), Color.blue]),
-                                            startPoint: .leading,
-                                            endPoint: .trailing
-                                        )
-                                    } else {
-                                        Color.clear
-                                    }
-                                }
-                            )
-                            .foregroundColor(selectedTab == tab ? .white : .primary)
-                            .cornerRadius(8)
-                            .contentShape(Rectangle())  // 整个区域都可点击
+                            .padding(.vertical, 10)
+                            .padding(.horizontal, 4)
+                            .background(tabSelectionBackground(isSelected: selectedTab == tab))
+                            .foregroundColor(selectedTab == tab ? Color.primary : Color.secondary)
+                            .cornerRadius(10)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(PlainButtonStyle())
                     }
                 }
+                .liquidGlassTabRail()
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
-                .padding(.bottom, 8)
-                .background(Color(NSColor.windowBackgroundColor))
+                .padding(.bottom, 10)
 
                 Divider()
                     .padding(.horizontal, 16)
@@ -118,14 +141,7 @@ struct DefaultConfigView: View {
                         )
                     }
                     .padding(16)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(Color(NSColor.controlBackgroundColor))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color(NSColor.gray.withAlphaComponent(0.2)), lineWidth: 1)
-                    )
+                    .liquidGlassCard(cornerRadius: 12, shadowRadius: 18, shadowY: 8)
                 }
 
                 // Dock快捷按钮面板（键盘样式布局）
@@ -161,7 +177,7 @@ struct ToggleRow: View {
             Image(systemName: icon)
                 .font(.system(size: 16))
                 .frame(width: 24, height: 24)
-                .foregroundColor(.blue)
+                .foregroundColor(.secondary)
 
             Text(title)
                 .font(.system(size: 14))
@@ -247,14 +263,7 @@ struct KeyboardStyleModifierSelector: View {
             }
         }
         .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color(NSColor.controlBackgroundColor))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color(NSColor.gray.withAlphaComponent(0.2)), lineWidth: 1)
-        )
+        .liquidGlassCard(cornerRadius: 12, shadowRadius: 18, shadowY: 8)
     }
 }
 
@@ -264,40 +273,57 @@ struct ModifierKeyButton: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
                 Text(keySymbol)
-                    .font(.system(size: 24, weight: .medium))
+                    .font(.system(size: 24, weight: isSelected ? .semibold : .medium))
 
                 Text(NSLocalizedString(key.localizedKey, comment: ""))
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
             }
             .frame(width: 80, height: 60)
-            .background(
-                Group {
-                    if isSelected {
-                        LinearGradient(
-                            gradient: Gradient(colors: [Color.blue.opacity(0.7), Color.blue]),
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    } else {
-                        Color(NSColor.controlColor)
-                    }
-                }
-            )
-            .foregroundColor(isSelected ? .white : .primary)
+            .background(modifierKeyBackground)
+            .foregroundColor(.primary)
             .cornerRadius(10)
             .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(isSelected ? Color.blue : Color.gray.opacity(0.3), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(
+                        isSelected ? Color.primary.opacity(0.22) : Color(NSColor.separatorColor),
+                        lineWidth: isSelected ? 1.25 : 0.75
+                    )
             )
-            .shadow(color: isSelected ? Color.blue.opacity(0.4) : Color.clear, radius: 4, x: 0, y: 2)
+            .shadow(
+                color: Color.black.opacity(isSelected ? (colorScheme == .dark ? 0.35 : 0.08) : 0),
+                radius: isSelected ? 6 : 0,
+                x: 0,
+                y: isSelected ? 2 : 0
+            )
         }
         .buttonStyle(PlainButtonStyle())
-        .scaleEffect(isSelected ? 1.05 : 1.0)
         .animation(.easeInOut(duration: 0.2), value: isSelected)
+    }
+
+    @ViewBuilder
+    private var modifierKeyBackground: some View {
+        if isSelected {
+            if #available(macOS 12.0, *) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(.thinMaterial)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(LiquidGlassPalette.modifierKeySelectedWash(for: colorScheme))
+                }
+            } else {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color(NSColor.selectedContentBackgroundColor))
+            }
+        } else {
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(LiquidGlassPalette.modifierKeyIdleFill(for: colorScheme))
+        }
     }
 
     private var keySymbol: String {
@@ -323,7 +349,7 @@ struct ManualConfigView: View {
                     VStack(spacing: 20) {
                         Image(systemName: "apps.iphone")
                             .font(.system(size: 60))
-                            .foregroundColor(Color.blue.opacity(0.5))
+                            .foregroundColor(LiquidGlassPalette.accent.opacity(0.45))
 
                         Text(NSLocalizedString("no_applications", comment: ""))
                             .font(.headline)
@@ -337,9 +363,10 @@ struct ManualConfigView: View {
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 10)
-                            .background(Color.blue)
+                            .background(LiquidGlassPalette.primaryButtonGradient)
                             .foregroundColor(.white)
                             .cornerRadius(20)
+                            .shadow(color: LiquidGlassPalette.accent.opacity(0.22), radius: 4, x: 0, y: 2)
                         }
                         .buttonStyle(PlainButtonStyle())
                     }
@@ -363,14 +390,7 @@ struct ManualConfigView: View {
                             }
                         }
                     }
-                    .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(Color(NSColor.controlBackgroundColor))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color(NSColor.gray.withAlphaComponent(0.2)), lineWidth: 1)
-                    )
+                    .liquidGlassCard(cornerRadius: 12, shadowRadius: 18, shadowY: 8)
                     .padding(.horizontal, 20)
                     .padding(.top, 20)
                 }
@@ -388,16 +408,10 @@ struct ManualConfigView: View {
                         }
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .background(
-                            LinearGradient(
-                                gradient: Gradient(colors: [Color.blue.opacity(0.8), Color.blue]),
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .background(LiquidGlassPalette.primaryButtonGradient)
                         .foregroundColor(.white)
                         .cornerRadius(20)
-                        .shadow(color: Color.blue.opacity(0.3), radius: 4, x: 0, y: 2)
+                        .shadow(color: LiquidGlassPalette.accent.opacity(0.22), radius: 4, x: 0, y: 2)
                     }
                     .buttonStyle(PlainButtonStyle())
                 }
@@ -488,11 +502,20 @@ struct HotkeyAppRow: View {
                     .padding(.vertical, 6)
                     .background(
                         RoundedRectangle(cornerRadius: 6)
-                            .fill(app.shortcut != nil ? Color.blue.opacity(0.1) : Color(NSColor.controlColor).opacity(0.5))
+                            .fill(
+                                app.shortcut != nil
+                                    ? LiquidGlassPalette.accentSoftFill(opacity: 0.11)
+                                    : Color(NSColor.controlColor).opacity(0.5)
+                            )
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 6)
-                            .stroke(app.shortcut != nil ? Color.blue.opacity(0.3) : Color.gray.opacity(0.3), lineWidth: 1)
+                            .stroke(
+                                app.shortcut != nil
+                                    ? LiquidGlassPalette.accentSoftStroke(opacity: 0.30)
+                                    : Color.gray.opacity(0.3),
+                                lineWidth: 1
+                            )
                     )
             }
             .buttonStyle(PlainButtonStyle())
@@ -538,13 +561,14 @@ struct ShortcutRecorderView: View {
     @State private var presentationMode: Bool = false
     @StateObject private var recorder = ShortcutRecorder()
     @State private var conflictMessage: String? = nil
-    
+    @Environment(\.colorScheme) private var colorScheme
+
     // 为了兼容 macOS 11，增加一个用于关闭当前视图的处理函数
     var onDismiss: (() -> Void)?
 
     var body: some View {
         ZStack {
-            Color(NSColor.windowBackgroundColor)
+            LiquidGlassWindowBackdrop()
                 .edgesIgnoringSafeArea(.all)
 
             VStack(spacing: 20) {
@@ -560,10 +584,15 @@ struct ShortcutRecorderView: View {
                 // 简化的快捷键显示区域
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(Color(NSColor.controlBackgroundColor))
+                        .fill(LiquidGlassPalette.solidCardFill(for: colorScheme))
                         .overlay(
                             RoundedRectangle(cornerRadius: 12)
-                                .stroke(conflictMessage != nil ? Color.red.opacity(0.5) : Color.blue.opacity(0.3), lineWidth: 1)
+                                .stroke(
+                                    conflictMessage != nil
+                                        ? Color.red.opacity(0.5)
+                                        : LiquidGlassPalette.accentSoftStroke(opacity: 0.28),
+                                    lineWidth: 1
+                                )
                         )
 
                     Text(recorder.displayShortcut)
@@ -592,7 +621,7 @@ struct ShortcutRecorderView: View {
                 if recorder.isRecording {
                     HStack(spacing: 8) {
                         Circle()
-                            .fill(Color.blue)
+                            .fill(LiquidGlassPalette.accent)
                             .frame(width: 8, height: 8)
                             .modifier(OpacityWithAnimation(
                                 opacity: 0.8,
@@ -603,7 +632,7 @@ struct ShortcutRecorderView: View {
 
                         Text(NSLocalizedString("waiting_for_keys", comment: ""))
                             .font(.caption)
-                            .foregroundColor(.blue)
+                            .foregroundColor(LiquidGlassPalette.accent)
                     }
                 }
 
@@ -635,16 +664,10 @@ struct ShortcutRecorderView: View {
                         Text(NSLocalizedString("confirm", comment: ""))
                             .font(.system(size: 14, weight: .medium))
                             .frame(width: 100, height: 36)
-                            .background(
-                                LinearGradient(
-                                    gradient: Gradient(colors: [Color.blue.opacity(0.8), Color.blue]),
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
+                            .background(LiquidGlassPalette.primaryButtonGradient)
                             .foregroundColor(.white)
                             .cornerRadius(18)
-                            .shadow(color: Color.blue.opacity(0.3), radius: 3, x: 0, y: 2)
+                            .shadow(color: LiquidGlassPalette.accent.opacity(0.22), radius: 3, x: 0, y: 2)
                     }
                     .buttonStyle(PlainButtonStyle())
                     .disabled(recorder.recordedShortcut.isEmpty || conflictMessage != nil)
@@ -654,11 +677,7 @@ struct ShortcutRecorderView: View {
             }
             .padding(24)
             .frame(width: 300)
-            .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(NSColor.windowBackgroundColor))
-                    .shadow(color: Color.black.opacity(0.2), radius: 10, x: 0, y: 5)
-            )
+            .liquidGlassCard(cornerRadius: 16, shadowRadius: 14, shadowY: 6)
             .onAppear {
                 // 自动开始录制
                 recorder.startRecording()
@@ -834,7 +853,7 @@ struct LicenseView: View {
                         .font(.system(size: 14, weight: .medium))
                         .padding(.vertical, 8)
                         .padding(.horizontal, 12)
-                        .background(Color.blue)
+                        .background(LiquidGlassPalette.primaryButtonGradient)
                         .foregroundColor(.white)
                         .cornerRadius(6)
                 }
@@ -858,14 +877,7 @@ struct LicenseView: View {
             }
         }
         .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color(NSColor.controlBackgroundColor))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color(NSColor.gray.withAlphaComponent(0.2)), lineWidth: 1)
-        )
+        .liquidGlassCard(cornerRadius: 12, shadowRadius: 18, shadowY: 8)
     }
     
     // 未认证视图
@@ -920,7 +932,7 @@ struct LicenseView: View {
                     }
                     .disabled(isLoggingIn || username.isEmpty || password.isEmpty)
                     .frame(width: 80, height: 30)
-                    .background(Color.blue)
+                    .background(LiquidGlassPalette.primaryButtonGradient)
                     .foregroundColor(.white)
                     .cornerRadius(6)
                     
@@ -930,6 +942,7 @@ struct LicenseView: View {
                     .disabled(isLoggingIn)
                     .frame(height: 30)
                     .padding(.horizontal, 10)
+                    .foregroundColor(LiquidGlassPalette.accent)
                 }
                 
                 // 注册提示
@@ -945,6 +958,7 @@ struct LicenseView: View {
                     }) {
                         Text(NSLocalizedString("register", comment: ""))
                             .font(.system(size: 13))
+                            .foregroundColor(LiquidGlassPalette.accent)
                             .underline()
                     }
                     .buttonStyle(PlainButtonStyle())
@@ -952,14 +966,7 @@ struct LicenseView: View {
                 .padding(.top, 8)
             }
             .padding(16)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(NSColor.controlBackgroundColor))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color(NSColor.gray.withAlphaComponent(0.2)), lineWidth: 1)
-            )
+            .liquidGlassCard(cornerRadius: 12, shadowRadius: 16, shadowY: 6)
         }
     }
     
@@ -969,12 +976,12 @@ struct LicenseView: View {
             // 用户头像
             ZStack {
                 Circle()
-                    .fill(Color.blue.opacity(0.2))
+                    .fill(LiquidGlassPalette.accentSoftFill(opacity: 0.18))
                     .frame(width: 50, height: 50)
                 
                 Text(String(user.name.prefix(1).uppercased()))
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundColor(.blue)
+                    .foregroundColor(LiquidGlassPalette.accent)
             }
             
             // 用户详情
@@ -990,8 +997,7 @@ struct LicenseView: View {
             Spacer()
         }
         .padding(12)
-        .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
-        .cornerRadius(8)
+        .liquidGlassCard(cornerRadius: 8, shadowRadius: 8, shadowY: 3)
     }
     
     // 订阅信息卡片
@@ -1052,8 +1058,7 @@ struct LicenseView: View {
             }
         }
         .padding(12)
-        .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
-        .cornerRadius(8)
+        .liquidGlassCard(cornerRadius: 8, shadowRadius: 8, shadowY: 3)
     }
     
     // 执行登录

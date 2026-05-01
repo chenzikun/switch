@@ -32,9 +32,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     static var isHotKeyEnabled: Bool = true
     
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // 隐藏Dock图标
-        NSApp.setActivationPolicy(.accessory)
-        
         // 初始化热键管理器
         hotKeyManager = HotKeyManager.shared
         
@@ -47,6 +44,32 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         
         setupStatusBarItem()
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleUserSettingsChanged),
+            name: NSNotification.Name("UserSettingsChanged"),
+            object: nil
+        )
+        syncMenuBarVisibilityWithSettings()
+    }
+
+    /// 与「在菜单栏显示」一致：关闭时隐藏状态栏并切到常规应用（显示 Dock），否则无法进入界面
+    private func syncMenuBarVisibilityWithSettings() {
+        let show = UserSettings.shared.showInMenuBar
+        statusBarItem?.isVisible = show
+        if show {
+            NSApp.setActivationPolicy(.accessory)
+        } else {
+            NSApp.setActivationPolicy(.regular)
+        }
+    }
+
+    @objc private func handleUserSettingsChanged() {
+        syncMenuBarVisibilityWithSettings()
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
     }
     
     func setupStatusBarItem() {
@@ -176,13 +199,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         let hostingController = NSHostingController(rootView: aboutView)
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 400, height: 400),
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 580),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
         )
         
-        window.title = "关于 Switch"
+        window.title = NSLocalizedString("about_window_title", comment: "")
         window.center()
         window.contentViewController = hostingController
         window.makeKeyAndOrderFront(nil)

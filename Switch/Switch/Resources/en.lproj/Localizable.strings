@@ -44,6 +44,15 @@
 "menu_quit" = "Quit";
 "quit" = "Quit";
 
+/* About window */
+"about_window_title" = "About Switch";
+"about_tagline" = "Global shortcuts & Dock switching";
+"about_description" = "Assign shortcuts to your favorite apps, or use a modifier with number keys to open items in the Dock.";
+"about_version_label" = "Version";
+"about_feature_hotkeys" = "Per-app global shortcuts — launch or bring to front instantly";
+"about_feature_dock" = "Modifier + number keys match Dock order for quick switching";
+"about_feature_menubar" = "Lives in the menu bar — lightweight, no Dock icon";
+
 /* Accessibility permission */
 "accessibility_granted" = "Accessibility permission granted, hotkeys are active";
 "accessibility_required" = "Accessibility Permission Required";

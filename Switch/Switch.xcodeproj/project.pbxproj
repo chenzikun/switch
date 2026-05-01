@@ -29,6 +29,7 @@
 		1CFE8A5A2E041D48003C0AF2 /* SwitchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A592E041D48003C0AF2 /* SwitchApp.swift */; };
 		1CFE8A632E041D49003C0AF2 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CFE8A622E041D49003C0AF2 /* Preview Assets.xcassets */; };
 		1CFE8A792E041E39003C0AF2 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A782E041E39003C0AF2 /* AboutView.swift */; };
+		1CFE8B912E051000003C0AF2 /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8B902E051000003C0AF2 /* LiquidGlass.swift */; };
 		1CFE8A7B2E041E5B003C0AF2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A7A2E041E5B003C0AF2 /* ContentView.swift */; };
 		1CFE8A7D2E041E78003C0AF2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A7C2E041E78003C0AF2 /* SettingsView.swift */; };
 		1CFE8A8A2E04204F003C0AF2 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFE8A892E04204F003C0AF2 /* ShortcutRecorder.swift */; };
@@ -69,6 +70,7 @@
 		1CFE8A782E041E39003C0AF2 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		1CFE8A7A2E041E5B003C0AF2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1CFE8A7C2E041E78003C0AF2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1CFE8B902E051000003C0AF2 /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
 		1CFE8A892E04204F003C0AF2 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
 		1CFE8A8B2E04206B003C0AF2 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -219,6 +221,7 @@
 			children = (
 				1CFE8A782E041E39003C0AF2 /* AboutView.swift */,
 				1CFE8A7A2E041E5B003C0AF2 /* ContentView.swift */,
+				1CFE8B902E051000003C0AF2 /* LiquidGlass.swift */,
 				1CFE8A7C2E041E78003C0AF2 /* SettingsView.swift */,
 			);
 			path = Views;
@@ -326,6 +329,7 @@
 				1C40B03D2E044C90005BF0F8 /* HotKeyRegistration.swift in Sources */,
 				1CFE8A7B2E041E5B003C0AF2 /* ContentView.swift in Sources */,
 				1CFE8A7D2E041E78003C0AF2 /* SettingsView.swift in Sources */,
+				1CFE8B912E051000003C0AF2 /* LiquidGlass.swift in Sources */,
 				1C8DE20A2E2219E2001AE443 /* AuthManager.swift in Sources */,
 				1C40B0412E044CBF005BF0F8 /* KeyCombo.swift in Sources */,
 				1CFE8A8C2E04206B003C0AF2 /* UserSettings.swift in Sources */,
@@ -502,7 +506,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 1.1.4;
+				MARKETING_VERSION = 1.1.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.qianmozk.Switch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -529,7 +533,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 1.1.4;
+				MARKETING_VERSION = 1.1.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.qianmozk.Switch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

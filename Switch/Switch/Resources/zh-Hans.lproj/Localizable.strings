@@ -44,6 +44,15 @@
 "menu_quit" = "退出";
 "quit" = "退出";
 
+/* About window */
+"about_window_title" = "关于 Switch";
+"about_tagline" = "全局快捷键与 Dock 快速切换";
+"about_description" = "为常用应用设置快捷键，或使用修饰键与数字键快速打开 Dock 中的应用。";
+"about_version_label" = "版本";
+"about_feature_hotkeys" = "为应用绑定全局快捷键，一键启动或切到前台";
+"about_feature_dock" = "修饰键 + 数字键，按 Dock 顺序切换应用";
+"about_feature_menubar" = "菜单栏常驻，轻量不占 Dock";
+
 /* Accessibility permission */
 "accessibility_granted" = "辅助功能权限已授权，快捷键可正常使用";
 "accessibility_required" = "需要辅助功能权限";
