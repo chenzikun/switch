@@ -33,6 +33,10 @@ public final class KeyMaster {
     
     /// 指示是否已经启动监听
     private var isMonitoring = false
+
+    /// 定时健康检查：每 1 秒重新 enable tap，确保 tapDisabledByUserInput 后不会长时间失效。
+    /// 即使 tap 已经处于开启状态，tapEnable(true) 也是幂等的，不会产生副作用。
+    private var tapHealthTimer: Timer?
     
     /// 录制快捷键时仅「跳过已注册热键的匹配与消费」，不关闭 CGEventTap。
     /// 关闭 Tap 会与系统 `tapDisabledByUserInput` 等机制叠加，易导致输入框焦点下全局热键永久失效。
@@ -281,6 +285,13 @@ public final class KeyMaster {
             runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
             CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
             CGEvent.tapEnable(tap: tap, enable: true)
+            // 定时健康检查：每 1 秒主动 enable 一次，兜底 tapDisabledByUserInput 竞态窗口。
+            // tapEnable(true) 对已开启的 tap 是幂等操作，不会重复触发任何事件。
+            tapHealthTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+                if let tap = self?.eventTap {
+                    CGEvent.tapEnable(tap: tap, enable: true)
+                }
+            }
         } else {
             // 没有辅助功能权限时 CGEventTap 创建失败，回退到观察者模式
             print("KeyMaster: CGEventTap 创建失败，请授予辅助功能权限")
@@ -312,6 +323,9 @@ public final class KeyMaster {
     private func stopMonitoring() {
         guard isMonitoring else { return }
         
+        tapHealthTimer?.invalidate()
+        tapHealthTimer = nil
+
         if let tap = eventTap {
             CGEvent.tapEnable(tap: tap, enable: false)
             if let source = runLoopSource {
@@ -338,6 +352,13 @@ public final class KeyMaster {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             if let tap = eventTap {
                 CGEvent.tapEnable(tap: tap, enable: true)
+                // 系统有时在 enable 后立刻再次禁用 tap（例如焦点切到带输入框的窗口），
+                // 延迟 100ms 再 enable 一次，覆盖该竞态窗口。
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+                    if let tap = self?.eventTap {
+                        CGEvent.tapEnable(tap: tap, enable: true)
+                    }
+                }
             }
             return nil
         }
