@@ -4,7 +4,7 @@
 
 set -e
 
-ROOT="/Users/zicorn/codeup/hotkey-macos"
+ROOT="/Users/zicorn/codeup/switch"
 VERSION=$(grep -m1 "CFBundleShortVersionString" "$ROOT/Switch/Switch/Info.plist" -A1 | tail -1 | sed 's/.*<string>\(.*\)<\/string>.*/\1/')
 DMG_NAME="快捷键管理器-v${VERSION}"
 

@@ -299,9 +299,10 @@ class DockItemManager {
             if #available(macOS 14.0, *) {
                 runningApp.activate()
             } else {
-                // 在旧版本的macOS中继续使用带选项的方法
                 runningApp.activate(options: .activateIgnoringOtherApps)
             }
+            // 激活后将该应用的所有窗口前置，避免多窗口时只有一个被提前
+            raiseAllWindows(of: runningApp)
         } else {
             // 应用程序未运行，启动它
             workspace.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) { app, error in
@@ -309,6 +310,17 @@ class DockItemManager {
                     print("无法启动应用程序: \(path), 错误: \(error)")
                 }
             }
+        }
+    }
+    
+    /// 使用 Accessibility API 将指定应用的所有窗口前置
+    private func raiseAllWindows(of app: NSRunningApplication) {
+        let axApp = AXUIElementCreateApplication(app.processIdentifier)
+        var windowsRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(axApp, kAXWindowsAttribute as CFString, &windowsRef) == .success,
+              let windows = windowsRef as? [AXUIElement] else { return }
+        for window in windows {
+            AXUIElementPerformAction(window, kAXRaiseAction as CFString)
         }
     }
     

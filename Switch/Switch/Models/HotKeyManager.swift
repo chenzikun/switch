@@ -125,12 +125,33 @@ class HotKeyManager: ObservableObject {
         let workspace = NSWorkspace.shared
         let url = URL(fileURLWithPath: path)
         
-        workspace.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) { app, error in
-            if let error = error {
-                print("无法启动应用程序: \(path), 错误: \(error)")
-            } else if let app = app {
-                print("已启动应用程序: \(app.localizedName ?? path)")
+        // 已在运行：直接激活并将所有窗口前置
+        if let runningApp = NSWorkspace.shared.runningApplications.first(where: { $0.bundleURL == url }) {
+            if #available(macOS 14.0, *) {
+                runningApp.activate()
+            } else {
+                runningApp.activate(options: .activateIgnoringOtherApps)
             }
+            raiseAllWindows(of: runningApp)
+        } else {
+            workspace.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) { app, error in
+                if let error = error {
+                    print("无法启动应用程序: \(path), 错误: \(error)")
+                } else if let app = app {
+                    print("已启动应用程序: \(app.localizedName ?? path)")
+                }
+            }
+        }
+    }
+    
+    /// 使用 Accessibility API 将指定应用的所有窗口前置
+    private func raiseAllWindows(of app: NSRunningApplication) {
+        let axApp = AXUIElementCreateApplication(app.processIdentifier)
+        var windowsRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(axApp, kAXWindowsAttribute as CFString, &windowsRef) == .success,
+              let windows = windowsRef as? [AXUIElement] else { return }
+        for window in windows {
+            AXUIElementPerformAction(window, kAXRaiseAction as CFString)
         }
     }
     
