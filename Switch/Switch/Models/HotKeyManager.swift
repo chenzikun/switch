@@ -130,6 +130,12 @@ class HotKeyManager: ObservableObject {
                 print("无法启动应用程序: \(path), 错误: \(error)")
             } else if let app = app {
                 print("已启动应用程序: \(app.localizedName ?? path)")
+                // 默认激活只抬一个窗口；显式要求该应用所有窗口一起前置
+                if #available(macOS 14.0, *) {
+                    _ = app.activate(options: .activateAllWindows)
+                } else {
+                    _ = app.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+                }
             }
         }
     }

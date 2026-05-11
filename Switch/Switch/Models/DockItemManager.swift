@@ -294,19 +294,23 @@ class DockItemManager {
         
         // 检查应用程序是否已在运行
         if let runningApp = NSWorkspace.shared.runningApplications.first(where: { $0.bundleURL == url }) {
-            // 应用程序已在运行，激活它
-            // macOS 14.0+中使用不带选项的activate()，因为ignoringOtherApps已弃用
+            // 应用程序已在运行，激活它（含多窗口一并前置）
             if #available(macOS 14.0, *) {
-                runningApp.activate()
+                _ = runningApp.activate(options: .activateAllWindows)
             } else {
-                // 在旧版本的macOS中继续使用带选项的方法
-                runningApp.activate(options: .activateIgnoringOtherApps)
+                _ = runningApp.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
             }
         } else {
             // 应用程序未运行，启动它
             workspace.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) { app, error in
                 if let error = error {
                     print("无法启动应用程序: \(path), 错误: \(error)")
+                } else if let app = app {
+                    if #available(macOS 14.0, *) {
+                        _ = app.activate(options: .activateAllWindows)
+                    } else {
+                        _ = app.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+                    }
                 }
             }
         }

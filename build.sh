@@ -3,9 +3,11 @@
 # 代码目录：Switch/Switch/（直接编辑这里）
 
 set -e
+set -o pipefail
 
-ROOT="/Users/zicorn/codeup/hotkey-macos"
-VERSION=$(grep -m1 "CFBundleShortVersionString" "$ROOT/Switch/Switch/Info.plist" -A1 | tail -1 | sed 's/.*<string>\(.*\)<\/string>.*/\1/')
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PLIST="$ROOT/Switch/Switch/Info.plist"
+VERSION=$(grep -m1 "CFBundleShortVersionString" "$PLIST" -A1 | tail -1 | sed 's/.*<string>\(.*\)<\/string>.*/\1/')
 DMG_NAME="快捷键管理器-v${VERSION}"
 
 echo "=== 构建 Switch v${VERSION} ==="
@@ -19,19 +21,27 @@ xcodebuild \
     CODE_SIGN_STYLE=Manual \
     CODE_SIGN_ENTITLEMENTS="" \
     DEVELOPMENT_TEAM="" \
-    build | grep -E "error:|BUILD SUCCEEDED|BUILD FAILED" | grep -v "^$"
+    build
 
 echo "=== 打包 app ==="
 mkdir -p "$ROOT/dist"
 APP_SRC=$(find "$ROOT/Switch/build" -name "Switch.app" -type d | head -1)
+if [[ -z "$APP_SRC" ]]; then
+    echo "错误: 在 $ROOT/Switch/build 下未找到 Switch.app"
+    exit 1
+fi
 APP_DEST="$ROOT/dist/Switch.app"
 
 rm -rf "$APP_DEST"
 cp -r "$APP_SRC" "$APP_DEST"
 
-# 注入图标
-cp "$ROOT/Switch/Switch/AppIcon.icns" "$APP_DEST/Contents/Resources/AppIcon.icns"
-cp "$ROOT/assets/switch.png" "$APP_DEST/Contents/Resources/switch.png"
+# 可选资源（仓库中可能不存在）
+if [[ -f "$ROOT/Switch/Switch/AppIcon.icns" ]]; then
+    cp "$ROOT/Switch/Switch/AppIcon.icns" "$APP_DEST/Contents/Resources/AppIcon.icns"
+fi
+if [[ -f "$ROOT/assets/switch.png" ]]; then
+    cp "$ROOT/assets/switch.png" "$APP_DEST/Contents/Resources/switch.png"
+fi
 
 codesign --force --sign - "$APP_DEST"
 
