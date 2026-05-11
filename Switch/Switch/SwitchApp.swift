@@ -141,62 +141,52 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     
+    /// 把应用的所有非最小化窗口一起提到最前，keyWindow 最后设置。
+    /// 解决「多窗口同时打开时只有一个被提前」的问题。
+    private func bringAllWindowsToFront(keyWindow: NSWindow) {
+        NSApp.activate(ignoringOtherApps: true)
+        // 先把所有非 key 的窗口提到前面，最后再让目标窗口成为 key
+        for window in NSApp.windows where window !== keyWindow && !window.isMiniaturized && window.isVisible {
+            window.orderFront(nil)
+        }
+        keyWindow.makeKeyAndOrderFront(nil)
+    }
+
     @objc func showSettingsWindow() {
-        // 如果设置窗口已经存在，则激活它
         if let window = settingsWindow {
-            window.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
+            bringAllWindowsToFront(keyWindow: window)
             return
         }
         
-        // 创建设置窗口
-        let settingsView = SettingsView(onBack: {
-            // 不需要返回按钮的操作
-        })
-        
-        // 创建一个更大的窗口，设置NSView控制器
+        let settingsView = SettingsView(onBack: {})
         let hostingController = NSHostingController(rootView: settingsView)
-                
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 480, height: 750),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
-        
-        // 设置窗口大小限制
         window.minSize = NSSize(width: 480, height: 600)
         window.maxSize = NSSize(width: 560, height: 1200)
-        
-        // 设置内容视图控制器
         window.contentViewController = hostingController
-        
         window.title = "Switch 设置"
         window.center()
-        window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
-        
-        // 设置关闭窗口时的处理
         window.isReleasedWhenClosed = false
         window.delegate = self
-        
         self.settingsWindow = window
+        bringAllWindowsToFront(keyWindow: window)
     }
     
     @objc func showAboutWindow() {
-        // 如果关于窗口已经存在，则激活它
         if let window = aboutWindow {
-            window.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
+            bringAllWindowsToFront(keyWindow: window)
             return
         }
         
-        // 创建关于窗口
         let aboutView = AboutView(onClose: { [weak self] in
             self?.aboutWindow?.close()
             self?.aboutWindow = nil
         })
-        
         let hostingController = NSHostingController(rootView: aboutView)
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 500, height: 580),
@@ -204,14 +194,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             backing: .buffered,
             defer: false
         )
-        
         window.title = NSLocalizedString("about_window_title", comment: "")
         window.center()
         window.contentViewController = hostingController
-        window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
-        
+        window.isReleasedWhenClosed = false
+        window.delegate = self
         self.aboutWindow = window
+        bringAllWindowsToFront(keyWindow: window)
     }
     
     @objc func quitApp() {
